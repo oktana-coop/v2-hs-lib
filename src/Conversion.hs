@@ -13,6 +13,7 @@ import qualified Data.Text.Encoding as TE
 import Error (Error (..))
 import Format (Format (..))
 import Markdown.FrontMatter (invalidFrontMatter)
+import Markdown.HtmlComments (dropEmptyHtmlComments)
 import Markdown.PandocReader (readFrontMatter, readMarkdown)
 import Markdown.PandocWriter (writeNormalizedMarkdown)
 import Metadata.KeyOutline (stripTempMetaOutlineKey)
@@ -20,7 +21,6 @@ import PandocReader as AutomergePandoc.PandocReader (readAutomerge)
 import PandocWriter as AutomergePandoc.PandocWriter (writeAutomerge)
 import ProseMirror.PandocReader (readProseMirror)
 import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableMetadataContent, maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent)
-import ProseMirror.PandocTreeShape.HtmlComments (dropEmptyHtmlComments)
 import ProseMirror.PandocWriter (writeProseMirror)
 import Text.Pandoc (Pandoc, PandocError (PandocShouldNeverHappenError, PandocSomeError, PandocUnknownReaderError), PandocIO, PandocMonad, ReaderOptions, WrapOption (WrapPreserve), WriterOptions (writerWrapText), def, readHtml, readJSON, readNative, readerExtensions, writerExtensions, writerTemplate)
 import Text.Pandoc.Class (runIO, runPure, setResourcePath)
@@ -43,7 +43,7 @@ writeToBytes embedResources format opts = writer opts . (if keepsMetaOrder forma
       Markdown -> encodeTextWriter writeNormalizedMarkdown
       Html -> encodeTextWriter (writeHtml embedResources)
       Json -> encodeTextWriter writeJSON
-      Automerge -> encodeTextWriter writeAutomergeWithoutEmptyHtmlComments
+      Automerge -> encodeTextWriter writeAutomergeSpans
       ProseMirror -> encodeTextWriter writeProseMirror
       Pdf -> writePdf
       Docx -> writeDocx
@@ -65,8 +65,8 @@ writeHtml embedResources opts doc = do
   if embedResources then makeSelfContained html else pure html
 
 -- An empty comment holds no content; Pandoc's Markdown writer writes one again wherever it separates two blocks.
-writeAutomergeWithoutEmptyHtmlComments :: (PandocMonad m) => WriterOptions -> Pandoc -> m T.Text
-writeAutomergeWithoutEmptyHtmlComments options = writeAutomerge options . dropEmptyHtmlComments
+writeAutomergeSpans :: (PandocMonad m) => WriterOptions -> Pandoc -> m T.Text
+writeAutomergeSpans options = writeAutomerge options . dropEmptyHtmlComments
 
 encodeTextWriter :: (PandocMonad m) => (WriterOptions -> Pandoc -> m T.Text) -> WriterOptions -> Pandoc -> m BL.ByteString
 encodeTextWriter writer opts doc = fmap (BL.fromStrict . TE.encodeUtf8) (writer opts doc)

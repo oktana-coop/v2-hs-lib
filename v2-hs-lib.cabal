@@ -38,6 +38,7 @@ library
       Markdown.FrontMatter.Invalid
       Markdown.FrontMatter.KeyOrder
       Markdown.FrontMatter.Text
+      Markdown.HtmlComments
       Markdown.PandocReader
       Markdown.PandocWriter
       Metadata.Diff
@@ -53,7 +54,6 @@ library
       ProseMirror.Error
       ProseMirror.Tree
       ProseMirror.PandocTreeShape.HeadingAttrs
-      ProseMirror.PandocTreeShape.HtmlComments
       ProseMirror.PandocTreeShape.ImageAlt
       ProseMirror.PandocTreeShape.ImplicitFigure
       ProseMirror.PandocTreeShape.OrderedListAttrs
