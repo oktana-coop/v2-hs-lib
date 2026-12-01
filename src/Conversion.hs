@@ -51,10 +51,11 @@ writeToBytes embedResources format opts = writer opts . (if keepsMetaOrder forma
     stripFromDocument :: Pandoc -> Pandoc
     stripFromDocument (PandocDef.Pandoc meta blocks) = PandocDef.Pandoc (stripTempMetaOutlineKey meta) blocks
 
--- The writers that read the key outline from the temporary metadata key.
+-- The writers that keep the temporary metadata key with the key outline, to order the front matter by it or carry it along.
 keepsMetaOrder :: Format -> Bool
 keepsMetaOrder Markdown = True
 keepsMetaOrder ProseMirror = True
+keepsMetaOrder Automerge = True
 keepsMetaOrder _ = False
 
 -- When embedding is requested, inline referenced local resources (e.g. images)
