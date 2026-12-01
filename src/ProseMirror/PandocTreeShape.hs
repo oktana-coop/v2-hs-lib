@@ -11,7 +11,7 @@ module ProseMirror.PandocTreeShape
   )
 where
 
-import Markdown.HtmlComments (dropHtmlComments)
+import Markdown.HtmlComments (dropEmptyHtmlComments, dropInlineHtmlComments)
 import ProseMirror.PandocTreeShape.HeadingAttrs
 import ProseMirror.PandocTreeShape.ImageAlt
 import ProseMirror.PandocTreeShape.ImplicitFigure
@@ -21,12 +21,12 @@ import ProseMirror.PandocTreeShape.UnrepresentableContent
 import Text.Pandoc.Definition (Block, Pandoc (..))
 
 -- What a Pandoc document goes through before it is mapped to ProseMirror nodes, by the conversion and by
--- the diff alike: implicit figures reconciled with ProseMirror's figure model, HTML comments dropped.
--- TODO: reconstruct supported raw HTML (e.g. `<figure>` with a caption) into native Pandoc
--- blocks here, so it flows through the normal conversion path instead of erroring downstream.
--- TODO: Keep block HTML comments with text instead of dropping them: a save deletes them from the file.
+-- the diff alike: implicit figures reconciled with ProseMirror's figure model, empty and inline HTML comments
+-- dropped.
+-- 
+-- TODO: Read simple HTML figures and lone `<img>`s in Markdown as Pandoc figures, so the editor shows them as figures.
 reconcileWithProseMirrorModel :: Pandoc -> Pandoc
-reconcileWithProseMirrorModel = dropHtmlComments . stripCaptionEqualToAlt . wrapLoneImageInFigure
+reconcileWithProseMirrorModel = dropInlineHtmlComments . dropEmptyHtmlComments . stripCaptionEqualToAlt . wrapLoneImageInFigure
 
 -- Only the body loses these details, as ProseMirror nodes. ProseMirror's doc holds the metadata as front matter
 -- text, which keeps them.

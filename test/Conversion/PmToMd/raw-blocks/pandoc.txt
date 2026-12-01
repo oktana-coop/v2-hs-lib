@@ -1,0 +1,20 @@
+[ Header 1 ( "" , [] , [] ) [ Str "Raw Blocks" ]
+, Header
+    2 ( "" , [] , [] ) [ Str "HTML block with Markdown inside" ]
+, RawBlock
+    (Format "html")
+    "<details>\n<summary>More</summary>\n\nHidden *text*.\n\n</details>"
+, Header 2 ( "" , [] , [] ) [ Str "LaTeX" ]
+, RawBlock
+    (Format "tex") "\\begin{center}\nCentered.\n\\end{center}"
+, Header 2 ( "" , [] , [] ) [ Str "HTML comment" ]
+, RawBlock (Format "html") "<!-- A note to self -->"
+, Header 2 ( "" , [] , [] ) [ Str "In a list item" ]
+, BulletList
+    [ [ Para [ Str "An item" ]
+      , RawBlock (Format "html") "<aside>Aside.</aside>"
+      ]
+    ]
+, Header 2 ( "" , [] , [] ) [ Str "Another format" ]
+, RawBlock (Format "typst") "#set page(width: 10cm)"
+]

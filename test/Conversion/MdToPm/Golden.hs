@@ -17,6 +17,8 @@ tests = do
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",
         goldenCase "horizontal-rule",
+        -- Raw blocks for now: the one-image figure is to be read as a figure.
+        goldenCase "html-figures",
         goldenCase "images-and-figures",
         goldenCase "inline-breaks",
         goldenCase "marks",
@@ -38,7 +40,8 @@ tests = do
           [ goldenCase $ "quotes" </> "basic",
             -- Curly quote characters in the Markdown parse as `Quoted` just like straight ones.
             goldenCase $ "quotes" </> "normalization"
-          ]
+          ],
+        goldenCase "raw-blocks"
       ]
 
 goldenCase :: FilePath -> TestTree

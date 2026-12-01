@@ -1,0 +1,47 @@
+{
+  "decorations": [
+    {
+      "node": {
+        "attrs": {
+          "format": "html"
+        },
+        "content": [
+          {
+            "text": "<details>\n<summary>More</summary>\n\nHidden *text*.\n\n</details>",
+            "type": "text"
+          }
+        ],
+        "type": "raw_block"
+      },
+      "pos": 26,
+      "type": "widget"
+    }
+  ],
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "text": "A Heading 1",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "A paragraph",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  },
+  "metadataDiff": []
+}

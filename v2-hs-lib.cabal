@@ -122,7 +122,6 @@ test-suite v2-hs-lib-test
       Conversion.PmToMd.Golden
       Conversion.ReaderAgreement
       Conversion.RoundTrip
-      Conversion.Unsupported
       Conversion.Utils
       DiffPatch.Errors
       DiffPatch.Golden

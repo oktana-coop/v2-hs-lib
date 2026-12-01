@@ -25,7 +25,6 @@ contentName :: UnrepresentableContent -> T.Text
 contentName TableContent = "tables"
 contentName DefinitionListContent = "definitionLists"
 contentName LineBlockContent = "lineBlocks"
-contentName RawBlockContent = "rawBlocks"
 contentName StrikeoutContent = "strikeout"
 contentName UnderlineContent = "underline"
 contentName SmallCapsContent = "smallCaps"

@@ -1,0 +1,156 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "Raw Blocks",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "HTML block with Markdown inside",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<details>\n<summary>More</summary>\n\nHidden *text*.\n\n</details>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "LaTeX",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "tex"
+      },
+      "content": [
+        {
+          "text": "\\begin{center}\nCentered.\n\\end{center}",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "HTML comment",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<!-- A note to self -->",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "In a list item",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "An item",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "attrs": {
+                "format": "html"
+              },
+              "content": [
+                {
+                  "text": "<aside>Aside.</aside>",
+                  "type": "text"
+                }
+              ],
+              "type": "raw_block"
+            }
+          ],
+          "type": "list_item"
+        }
+      ],
+      "type": "bullet_list"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Another format",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "typst"
+      },
+      "content": [
+        {
+          "text": "#set page(width: 10cm)",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    }
+  ],
+  "type": "doc"
+}

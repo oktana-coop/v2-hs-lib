@@ -8,7 +8,6 @@ data UnrepresentableContent
   = TableContent
   | DefinitionListContent
   | LineBlockContent
-  | RawBlockContent
   | StrikeoutContent
   | UnderlineContent
   | SmallCapsContent
@@ -23,7 +22,6 @@ data UnrepresentableContent
 
 maybeUnrepresentableBlockContent :: Pandoc.Block -> Maybe UnrepresentableContent
 maybeUnrepresentableBlockContent block = case block of
-  Pandoc.RawBlock _ _ -> Just RawBlockContent
   Pandoc.Table {} -> Just TableContent
   Pandoc.LineBlock _ -> Just LineBlockContent
   Pandoc.DefinitionList _ -> Just DefinitionListContent

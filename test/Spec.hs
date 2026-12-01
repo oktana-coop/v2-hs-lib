@@ -5,7 +5,6 @@ import Conversion.Golden as ConversionGolden (tests)
 import Conversion.MetaKeyOrder as ConversionMetaKeyOrder (tests)
 import Conversion.ReaderAgreement as ConversionReaderAgreement (tests)
 import Conversion.RoundTrip as ConversionRoundTrip (tests)
-import Conversion.Unsupported as ConversionUnsupported (tests)
 import DiffPatch.Errors as DiffPatchErrors (tests)
 import DiffPatch.Golden as DiffPatchGolden (tests)
 import Query.Spec as QuerySpec (tests)
@@ -16,7 +15,6 @@ main = do
   conversionGoldenTests <- ConversionGolden.tests
   conversionRoundTripTests <- ConversionRoundTrip.tests
   conversionMetaKeyOrderTests <- ConversionMetaKeyOrder.tests
-  conversionUnsupportedTests <- ConversionUnsupported.tests
   conversionEmbedTests <- ConversionEmbed.tests
   conversionErrorsTests <- ConversionErrors.tests
   conversionFrontMatterTests <- ConversionFrontMatter.tests
@@ -24,4 +22,4 @@ main = do
   diffPatchGoldenTests <- DiffPatchGolden.tests
   diffPatchErrorsTests <- DiffPatchErrors.tests
   queryTests <- QuerySpec.tests
-  defaultMain $ testGroup "Tests" [conversionGoldenTests, conversionRoundTripTests, conversionMetaKeyOrderTests, conversionUnsupportedTests, conversionEmbedTests, conversionErrorsTests, conversionFrontMatterTests, conversionReaderAgreementTests, diffPatchGoldenTests, diffPatchErrorsTests, queryTests]
+  defaultMain $ testGroup "Tests" [conversionGoldenTests, conversionRoundTripTests, conversionMetaKeyOrderTests, conversionEmbedTests, conversionErrorsTests, conversionFrontMatterTests, conversionReaderAgreementTests, diffPatchGoldenTests, diffPatchErrorsTests, queryTests]

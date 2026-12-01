@@ -13,11 +13,12 @@ import qualified DocTree.LeafTextSpans as LeafTextSpansTree
 import GHC.Base (NonEmpty)
 import ProseMirror.Error (PMConversionError (..))
 import ProseMirror.Model (CodeBlockLanguage)
-import qualified ProseMirror.Model as PM (Block (..), BlockNode (..), CodeBlockLanguage (..), HeadingLevel (..), Image (..), InlineNode (..), Link (..), Mark (..), Node (..), NoteId (..), OrderedListStart (..), PMDoc (..), TextNode (..), assertRootNodeIsDoc, wrapChildrenToBlock)
+import qualified ProseMirror.Model as PM (Block (..), BlockNode (..), CodeBlockLanguage (..), HeadingLevel (..), Image (..), InlineNode (..), Link (..), Mark (..), Node (..), NoteId (..), OrderedListStart (..), PMDoc (..), RawBlockFormat (..), TextNode (..), assertRootNodeIsDoc, wrapChildrenToBlock)
 import qualified Text.Pandoc.Builder as Pandoc
   ( Attr,
     Block (..),
     Caption (..),
+    Format (..),
     Inline (..),
     ListNumberDelim (DefaultDelim),
     ListNumberStyle (DefaultStyle),
@@ -167,7 +168,7 @@ treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Plain _)) = PMNode $ PM
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Para _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Paragraph, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Header level _ _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Heading $ PM.HeadingLevel level, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.CodeBlock attr _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.CodeBlock $ codeBlockLanguageFromPandocAttr attr, PM.content = Nothing}
-treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.RawBlock _ _)) = UnrepresentableNode
+treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.RawBlock (Pandoc.Format format) _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.RawBlock $ PM.RawBlockFormat format, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Table {})) = UnrepresentableNode
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.LineBlock _)) = UnrepresentableNode
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.DefinitionList _)) = UnrepresentableNode
@@ -226,6 +227,8 @@ pmNodeToGroupedInlinesNodeFolder pmTreeNode eitherSubtrees = do
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.CodeBlock Pandoc.nullAttr T.empty) (concatAdjacentInlineNodes childTrees)
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.CodeBlock (Just (PM.CodeBlockLanguage language))) _))) childTrees =
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.CodeBlock ("", [language], []) T.empty) (concatAdjacentInlineNodes childTrees)
+    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.RawBlock (PM.RawBlockFormat format)) _))) childTrees =
+      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.RawBlock (Pandoc.Format format) T.empty) (concatAdjacentInlineNodes childTrees)
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.BulletList) _))) childTrees =
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.BulletList []) childTrees
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.OrderedList (PM.OrderedListStart start)) _))) childTrees =

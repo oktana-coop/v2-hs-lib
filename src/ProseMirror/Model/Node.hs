@@ -1,7 +1,7 @@
 {-# LANGUAGE InstanceSigs #-}
 {-# LANGUAGE OverloadedStrings #-}
 
-module ProseMirror.Model.Node (Node (..), BlockNode (..), Block (..), InlineNode (..), TextNode (..), NodeType (..), HeadingLevel (..), OrderedListStart (..), CodeBlockLanguage (..), NoteId (..), Image (..), FrontMatter, nodeType, isRootBlockNode, isAtomNode, isLeafBlockNode, isLeafNode, nodeSize, contentSize, textLength, wrapChildrenToBlock) where
+module ProseMirror.Model.Node (Node (..), BlockNode (..), Block (..), InlineNode (..), TextNode (..), NodeType (..), HeadingLevel (..), OrderedListStart (..), CodeBlockLanguage (..), RawBlockFormat (..), NoteId (..), Image (..), FrontMatter, nodeType, isRootBlockNode, isAtomNode, isLeafBlockNode, isLeafNode, nodeSize, contentSize, textLength, wrapChildrenToBlock) where
 
 import Data.Aeson (FromJSON (parseJSON), Object, ToJSON (toJSON), Value (..), object, withObject, withScientific, withText, (.:), (.:?), (.=))
 import Data.Aeson.Types (Parser)
@@ -57,6 +57,13 @@ instance FromJSON OrderedListStart where
 instance FromJSON CodeBlockLanguage where
   parseJSON = withText "CodeBlockLanguage" $ \language -> pure $ CodeBlockLanguage language
 
+newtype RawBlockFormat = RawBlockFormat T.Text deriving (Show, Eq)
+
+instance FromJSON RawBlockFormat where
+  parseJSON = withText "RawBlockFormat" $ \t -> do
+    format <- parseNonEmpty "format" t
+    pure $ RawBlockFormat format
+
 newtype NoteId = NoteId T.Text deriving (Show, Eq)
 
 instance FromJSON NoteId where
@@ -70,6 +77,7 @@ data NodeType
   | ParagraphType
   | HeadingType
   | CodeBlockType
+  | RawBlockType
   | BlockQuoteType
   | BulletListType
   | OrderedListType
@@ -91,6 +99,7 @@ instance FromJSON NodeType where
     "paragraph" -> pure ParagraphType
     "heading" -> pure HeadingType
     "code_block" -> pure CodeBlockType
+    "raw_block" -> pure RawBlockType
     "blockquote" -> pure BlockQuoteType
     "bullet_list" -> pure BulletListType
     "ordered_list" -> pure OrderedListType
@@ -112,6 +121,7 @@ instance ToJSON NodeType where
     ParagraphType -> String "paragraph"
     HeadingType -> String "heading"
     CodeBlockType -> String "code_block"
+    RawBlockType -> String "raw_block"
     BlockQuoteType -> String "blockquote"
     BulletListType -> String "bullet_list"
     OrderedListType -> String "ordered_list"
@@ -124,7 +134,7 @@ instance ToJSON NodeType where
     NoteRefType -> String "note_ref"
     NoteContentType -> String "note_content"
 
-data Block = Doc (Maybe FrontMatter) | Paragraph | Heading HeadingLevel | CodeBlock (Maybe CodeBlockLanguage) | BlockQuote | BulletList | OrderedList OrderedListStart | ListItem | HorizontalRule | Figure | FigureContent | Caption | NoteContent NoteId deriving (Show, Eq)
+data Block = Doc (Maybe FrontMatter) | Paragraph | Heading HeadingLevel | CodeBlock (Maybe CodeBlockLanguage) | RawBlock RawBlockFormat | BlockQuote | BulletList | OrderedList OrderedListStart | ListItem | HorizontalRule | Figure | FigureContent | Caption | NoteContent NoteId deriving (Show, Eq)
 
 data BlockNode = PMBlock {block :: Block, content :: Maybe [Node]} deriving (Show, Eq)
 
@@ -139,6 +149,7 @@ nodeType (BlockNode (PMBlock (Doc _) _)) = DocType
 nodeType (BlockNode (PMBlock Paragraph _)) = ParagraphType
 nodeType (BlockNode (PMBlock (Heading _) _)) = HeadingType
 nodeType (BlockNode (PMBlock (CodeBlock _) _)) = CodeBlockType
+nodeType (BlockNode (PMBlock (RawBlock _) _)) = RawBlockType
 nodeType (BlockNode (PMBlock BlockQuote _)) = BlockQuoteType
 nodeType (BlockNode (PMBlock BulletList _)) = BulletListType
 nodeType (BlockNode (PMBlock (OrderedList _) _)) = OrderedListType
@@ -222,6 +233,13 @@ instance FromJSON Node where
             language <- (attrs .:? "language" :: Parser (Maybe CodeBlockLanguage))
             pure $ BlockNode $ PMBlock {block = CodeBlock language, content = children}
           Nothing -> pure $ BlockNode $ PMBlock {block = CodeBlock Nothing, content = children}
+      RawBlockType -> do
+        nAttrs <- (v .:? "attrs" :: Parser (Maybe Object))
+        case nAttrs of
+          Just attrs -> do
+            format <- (attrs .: "format" :: Parser RawBlockFormat)
+            pure $ BlockNode $ PMBlock {block = RawBlock format, content = children}
+          Nothing -> fail "Could not find raw block attrs"
       BlockQuoteType -> pure $ BlockNode $ PMBlock {block = BlockQuote, content = children}
       BulletListType -> pure $ BlockNode $ PMBlock {block = BulletList, content = children}
       OrderedListType -> do
@@ -262,6 +280,7 @@ instance ToJSON Node where
     Heading (HeadingLevel level) -> object ["type" .= toJSON HeadingType, "content" .= children, "attrs" .= object ["level" .= toJSON level]]
     CodeBlock Nothing -> object ["type" .= toJSON CodeBlockType, "content" .= children]
     CodeBlock (Just (CodeBlockLanguage language)) -> object ["type" .= toJSON CodeBlockType, "content" .= children, "attrs" .= object ["language" .= toJSON language]]
+    RawBlock (RawBlockFormat format) -> object ["type" .= toJSON RawBlockType, "content" .= children, "attrs" .= object ["format" .= toJSON format]]
     BlockQuote -> object ["type" .= toJSON BlockQuoteType, "content" .= children]
     BulletList -> object ["type" .= toJSON BulletListType, "content" .= children]
     -- The schema defaults `order` to 1, so a list starting there is written without attributes.

@@ -46,6 +46,15 @@ spec = do
       pmJson <- toTextFormat Markdown ProseMirror documentWithInvalidYaml
       toTextFormat ProseMirror Markdown pmJson `shouldReturn` documentWithInvalidYaml
 
+  describe "Markdown with HTML blocks in a front matter value -> ProseMirror" $ do
+    it "keeps an HTML comment with text in the doc's attribute" $ do
+      pmJson <- toTextFormat Markdown ProseMirror "---\nabstract: |\n  Text.\n\n  <!-- A note -->\n---\n\nBody.\n"
+      pmDocFrontMatter pmJson `shouldBe` Just "abstract: |\n  Text.\n\n  <!-- A note -->\n"
+
+    it "keeps a raw HTML block in the doc's attribute" $ do
+      pmJson <- toTextFormat Markdown ProseMirror "---\nabstract: |\n  Text.\n\n  <details>More</details>\n---\n\nBody.\n"
+      pmDocFrontMatter pmJson `shouldBe` Just "abstract: |\n  Text.\n\n  <details>More</details>\n"
+
   describe "Normalization cases -> ProseMirror" $
     forM_ metaNormalizationCases $ \normalizationCase ->
       it ("holds the front matter of the normalized document: " <> caseSubFolderPath normalizationCase) $ do

@@ -113,6 +113,12 @@ tests = do
             goldenCase $ "notes" </> "prepend-note"
           ],
         testGroup
+          "raw-blocks"
+          [ goldenCase $ "raw-blocks" </> "add-raw-block",
+            goldenCase $ "raw-blocks" </> "edit-raw-block",
+            goldenCase $ "raw-blocks" </> "delete-raw-block"
+          ],
+        testGroup
           "readability"
           [ goldenCase $ "readability" </> "light-reword",
             goldenCase $ "readability" </> "medium-reword",

@@ -1,0 +1,69 @@
+{
+  "decorations": [
+    {
+      "node": {
+        "text": "*.",
+        "type": "text"
+      },
+      "pos": 74,
+      "type": "widget"
+    },
+    {
+      "attrs": {
+        "class": "diff-insert",
+        "nodeName": null,
+        "style": null
+      },
+      "from": 74,
+      "to": 85,
+      "type": "inline"
+    }
+  ],
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "text": "A Heading 1",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "A paragraph",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "attrs": {
+          "format": "html"
+        },
+        "content": [
+          {
+            "text": "<details>\n<summary>More</summary>\n\nHidden *text",
+            "type": "text"
+          },
+          {
+            "text": "* and more.",
+            "type": "text"
+          },
+          {
+            "text": "\n\n</details>",
+            "type": "text"
+          }
+        ],
+        "type": "raw_block"
+      }
+    ],
+    "type": "doc"
+  },
+  "metadataDiff": []
+}

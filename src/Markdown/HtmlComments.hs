@@ -1,18 +1,14 @@
 {-# LANGUAGE OverloadedStrings #-}
 
-module Markdown.HtmlComments (dropHtmlComments, dropEmptyHtmlComments) where
+module Markdown.HtmlComments (dropInlineHtmlComments, dropEmptyHtmlComments) where
 
 import qualified Data.Text as T
 import Text.Pandoc.Definition as Pandoc (Block (..), Format (..), Inline (..), Pandoc)
 import Text.Pandoc.Walk (walk)
 
-dropHtmlComments :: Pandoc.Pandoc -> Pandoc.Pandoc
-dropHtmlComments = walk (filter (not . isHtmlCommentBlock)) . walk (filter (not . isHtmlCommentInline))
+dropInlineHtmlComments :: Pandoc.Pandoc -> Pandoc.Pandoc
+dropInlineHtmlComments = walk (filter (not . isHtmlCommentInline))
   where
-    isHtmlCommentBlock :: Pandoc.Block -> Bool
-    isHtmlCommentBlock (Pandoc.RawBlock format content) = isHtmlComment format content
-    isHtmlCommentBlock _ = False
-
     isHtmlCommentInline :: Pandoc.Inline -> Bool
     isHtmlCommentInline (Pandoc.RawInline format content) = isHtmlComment format content
     isHtmlCommentInline _ = False

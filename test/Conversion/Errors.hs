@@ -46,8 +46,8 @@ spec = do
         `shouldReturn` [ReadError ProseMirror "Found orphan inline node"]
 
     it "fails with an unrepresentable content error, naming each kind once in document order, for blocks ProseMirror can't hold" $
-      (convertToText Markdown ProseMirror Nothing "Term\n: Definition\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n| a line\n\n```{=html}\n<b>x</b>\n```\n\nTerm\n: Definition\n" >>= errorsOf)
-        `shouldReturn` [UnrepresentableContentError (fromList [DefinitionListContent, TableContent, LineBlockContent, RawBlockContent])]
+      (convertToText Markdown ProseMirror Nothing "Term\n: Definition\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n| a line\n\nTerm\n: Definition\n" >>= errorsOf)
+        `shouldReturn` [UnrepresentableContentError (fromList [DefinitionListContent, TableContent, LineBlockContent])]
 
     it "fails with an unrepresentable content error, naming each kind once in document order, for inlines ProseMirror can't hold" $
       (convertToText Markdown ProseMirror Nothing "~~a~~ [b]{.underline} [c]{.smallcaps} d^2^ H~2~O [e]{.note} $x$ [@doe] <b>f</b> $y$\n" >>= errorsOf)
@@ -60,6 +60,11 @@ spec = do
     it "doesn't fail an export for a note in the metadata" $ do
       result <- convertToText Markdown Html Nothing "---\ntitle: A title[^1]\n---\n\nText.\n\n[^1]: A note.\n"
       result `shouldSatisfy` isRight
+
+    -- Pandoc reads it as a paragraph holding a raw inline.
+    it "fails with an unrepresentable content error for a lone HTML image" $
+      (convertToText Markdown ProseMirror Nothing "Text.\n\n<img src=\"a.png\" alt=\"A\" />\n" >>= errorsOf)
+        `shouldReturn` [UnrepresentableContentError (fromList [RawInlineContent])]
 
     it "doesn't fail for an HTML comment within a paragraph" $ do
       result <- convertToText Markdown ProseMirror Nothing "Text <!-- note --> more\n"

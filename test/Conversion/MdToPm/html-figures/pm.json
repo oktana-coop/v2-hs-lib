@@ -1,0 +1,65 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "HTML Figures",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "One image with a caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <img src=\"x.jpg\" alt=\"alt\" />\n  <figcaption>A caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Two images sharing a caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <img src=\"a.jpg\" alt=\"a\" /> <img src=\"b.jpg\" alt=\"b\" />\n  <figcaption>Shared caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    }
+  ],
+  "type": "doc"
+}
