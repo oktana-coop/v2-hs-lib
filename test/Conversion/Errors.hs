@@ -7,7 +7,7 @@ import Data.Either (isRight)
 import Data.List.NonEmpty (fromList)
 import qualified Data.Text as T
 import Error (Error (..), UnrepresentableContent (..))
-import Format (Format (Docx, Html, Markdown, Pdf, ProseMirror))
+import Format (Format (Automerge, Docx, Html, Markdown, Pdf, ProseMirror))
 import Test.Hspec (Spec, describe, it, shouldBe, shouldReturn, shouldSatisfy)
 import Test.Tasty (TestTree)
 import Test.Tasty.Hspec (testSpec)
@@ -68,6 +68,22 @@ spec = do
     it "finds the blocks ProseMirror can't hold inside other blocks" $
       (convertToText Markdown ProseMirror Nothing "> | a | b |\n> |---|---|\n> | 1 | 2 |\n" >>= errorsOf)
         `shouldReturn` [UnrepresentableContentError (fromList [TableContent])]
+
+    it "fails with a write error, naming each element once in document order, for blocks Automerge can't hold" $
+      (convertToText Markdown Automerge Nothing "Term\n: Definition\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n| a line\n\n```{=html}\n<b>x</b>\n```\n\nTerm\n: Definition\n" >>= errorsOf)
+        `shouldReturn` [WriteError Automerge "The Automerge writer left out: DefinitionList, Table, LineBlock, RawBlock"]
+
+    it "fails with a write error, naming each element once in document order, for inlines Automerge can't hold" $
+      (convertToText Markdown Automerge Nothing "~~a~~ [b]{.underline} [c]{.smallcaps} d^2^ H~2~O [e]{.note} $x$ [@doe] <b>f</b> $y$\n" >>= errorsOf)
+        `shouldReturn` [WriteError Automerge "The Automerge writer left out: Strikeout, Underline, SmallCaps, Superscript, Subscript, Span, Math, Cite, RawInline"]
+
+    it "fails with a write error for an HTML comment with text, which Automerge can't hold" $
+      (convertToText Markdown Automerge Nothing "Text.\n\n<!-- A note to self -->\n" >>= errorsOf)
+        `shouldReturn` [WriteError Automerge "The Automerge writer left out: RawBlock"]
+
+    it "doesn't fail an Automerge conversion for empty HTML comments" $ do
+      result <- convertToText Markdown Automerge Nothing "- An item\n\n<!-- -->\n\n    A code block\n\nText <!-- --> more.\n"
+      result `shouldSatisfy` isRight
 
     it "doesn't fail an export for blocks ProseMirror can't represent" $ do
       result <- convertToText Markdown Html Nothing "| a | b |\n|---|---|\n| 1 | 2 |\n"

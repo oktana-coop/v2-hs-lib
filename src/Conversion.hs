@@ -5,7 +5,8 @@ import Control.Monad.Except (throwError)
 import Control.Monad.Trans (MonadIO (..))
 import Data.Bifunctor (bimap, first)
 import qualified Data.ByteString.Lazy.Char8 as BL
-import Data.List.NonEmpty (NonEmpty, nonEmpty, nub)
+import Data.Data (Data, showConstr, toConstr)
+import Data.List.NonEmpty (NonEmpty, nonEmpty, nub, toList)
 import Data.Maybe (mapMaybe)
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as TE
@@ -19,6 +20,7 @@ import PandocReader as AutomergePandoc.PandocReader (readAutomerge)
 import PandocWriter as AutomergePandoc.PandocWriter (writeAutomerge)
 import ProseMirror.PandocReader (readProseMirror)
 import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableMetadataContent, maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent)
+import ProseMirror.PandocTreeShape.HtmlComments (dropEmptyHtmlComments)
 import ProseMirror.PandocWriter (writeProseMirror)
 import Text.Pandoc (Pandoc, PandocError (PandocShouldNeverHappenError, PandocSomeError, PandocUnknownReaderError), PandocIO, PandocMonad, ReaderOptions, WrapOption (WrapPreserve), WriterOptions (writerWrapText), def, readHtml, readJSON, readNative, readerExtensions, writerExtensions, writerTemplate)
 import Text.Pandoc.Class (runIO, runPure, setResourcePath)
@@ -41,7 +43,7 @@ writeToBytes embedResources format opts = writer opts . (if keepsMetaOrder forma
       Markdown -> encodeTextWriter writeNormalizedMarkdown
       Html -> encodeTextWriter (writeHtml embedResources)
       Json -> encodeTextWriter writeJSON
-      Automerge -> encodeTextWriter writeAutomerge
+      Automerge -> encodeTextWriter writeAutomergeWithoutEmptyHtmlComments
       ProseMirror -> encodeTextWriter writeProseMirror
       Pdf -> writePdf
       Docx -> writeDocx
@@ -61,6 +63,10 @@ writeHtml :: (PandocMonad m) => Bool -> WriterOptions -> Pandoc -> m T.Text
 writeHtml embedResources opts doc = do
   html <- writeHtml5String opts doc
   if embedResources then makeSelfContained html else pure html
+
+-- An empty comment holds no content; Pandoc's Markdown writer writes one again wherever it separates two blocks.
+writeAutomergeWithoutEmptyHtmlComments :: (PandocMonad m) => WriterOptions -> Pandoc -> m T.Text
+writeAutomergeWithoutEmptyHtmlComments options = writeAutomerge options . dropEmptyHtmlComments
 
 encodeTextWriter :: (PandocMonad m) => (WriterOptions -> Pandoc -> m T.Text) -> WriterOptions -> Pandoc -> m BL.ByteString
 encodeTextWriter writer opts doc = fmap (BL.fromStrict . TE.encodeUtf8) (writer opts doc)
@@ -155,13 +161,19 @@ writeDocument format maybeResourcePath doc@(PandocDef.Pandoc meta _) = case inva
       Left readError -> toReadError Markdown readError
       Right _ -> InvalidMetadataError (T.pack "The front matter isn't valid YAML.")
 
-    -- Pandoc's writers leave out the blocks their format can't hold, and only report them in the log.
-    -- The ProseMirror writer does the same, and here we produce an error in the case of unrepresentable 
-    -- content.
     checkForUnrepresentableContent :: (BL.ByteString, [LogMessage]) -> Either Error BL.ByteString
-    checkForUnrepresentableContent (bytes, messages) = case (format, nonEmpty (findUnrepresentableContentInLog messages <> findUnrepresentableMetadataContent meta)) of
-      (ProseMirror, Just unrepresentableContent) -> Left (toUnrepresentableContentError unrepresentableContent)
-      _ -> Right bytes
+    checkForUnrepresentableContent (bytes, messages) = maybe (Right bytes) Left (unrepresentableContentError messages)
+
+    -- Pandoc's writers leave out the blocks their format can't hold, and only report them in the log.
+    -- The ProseMirror and Automerge writers do the same, and here we produce an error in the case of unrepresentable
+    -- content.
+    unrepresentableContentError :: [LogMessage] -> Maybe Error
+    unrepresentableContentError messages = case format of
+      ProseMirror -> toUnrepresentableContentError <$> nonEmpty (mapMaybe maybeUnrepresentableContent unrepresentableNodes <> findUnrepresentableMetadataContent meta)
+      Automerge -> toUnrepresentableNodesWriteError format <$> nonEmpty unrepresentableNodes
+      _ -> Nothing
+      where
+        unrepresentableNodes = findUnrepresentableNodesInLog messages
 
 toWriteError :: Format -> PandocError -> Error
 toWriteError format = WriteError format . writeErrorMessage format
@@ -171,13 +183,40 @@ toWriteError format = WriteError format . writeErrorMessage format
     writeErrorMessage ProseMirror (PandocShouldNeverHappenError message) = message
     writeErrorMessage _ pandocError = renderError pandocError
 
-findUnrepresentableContentInLog :: [LogMessage] -> [UnrepresentableContent]
-findUnrepresentableContentInLog messages =
-  mapMaybe maybeUnrepresentableBlockContent [block | BlockNotRendered block <- messages]
-    <> mapMaybe maybeUnrepresentableInlineContent [inline | InlineNotRendered inline <- messages]
+data UnrepresentableNode = UnrepresentableBlock PandocDef.Block | UnrepresentableInline PandocDef.Inline
+
+findUnrepresentableNodesInLog :: [LogMessage] -> [UnrepresentableNode]
+findUnrepresentableNodesInLog = mapMaybe unrepresentableNode
+  where
+    unrepresentableNode :: LogMessage -> Maybe UnrepresentableNode
+    unrepresentableNode (BlockNotRendered block) = Just (UnrepresentableBlock block)
+    unrepresentableNode (InlineNotRendered inline) = Just (UnrepresentableInline inline)
+    unrepresentableNode _ = Nothing
+
+maybeUnrepresentableContent :: UnrepresentableNode -> Maybe UnrepresentableContent
+maybeUnrepresentableContent (UnrepresentableBlock block) = maybeUnrepresentableBlockContent block
+maybeUnrepresentableContent (UnrepresentableInline inline) = maybeUnrepresentableInlineContent inline
+
+-- e.g. Table or Strikeout.
+pandocNodeName :: UnrepresentableNode -> T.Text
+pandocNodeName node = case node of
+  UnrepresentableBlock block -> constructorName block
+  UnrepresentableInline inline -> constructorName inline
+  where
+    constructorName :: (Data a) => a -> T.Text
+    constructorName = T.pack . showConstr . toConstr
 
 toUnrepresentableContentError :: NonEmpty UnrepresentableContent -> Error
 toUnrepresentableContentError = UnrepresentableContentError . nub
+
+toUnrepresentableNodesWriteError :: Format -> NonEmpty UnrepresentableNode -> Error
+toUnrepresentableNodesWriteError format nodes = WriteError format message
+  where
+    message :: T.Text
+    message = T.pack ("The " <> show format <> " writer left out: ") <> T.intercalate (T.pack ", ") nodeNames
+
+    nodeNames :: [T.Text]
+    nodeNames = toList (nub (pandocNodeName <$> nodes))
 
 convert :: Format -> Format -> Maybe FilePath -> String -> IO (Either Error BL.ByteString)
 convert inputFormat outputFormat maybeResourcePath input = do

@@ -4,7 +4,7 @@ import Control.Monad (when)
 import Conversion.Utils (toTextFormat)
 import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
-import Format (Format (Markdown, Pandoc, ProseMirror))
+import Format (Format (Automerge, Markdown, Pandoc, ProseMirror))
 import System.Directory (createDirectoryIfMissing)
 import System.FilePath (takeDirectory, (<.>), (</>))
 import Test.Hspec (Spec, describe, it, shouldBe)
@@ -29,6 +29,9 @@ spec = do
     -- mapM_ combines these `Spec` actions into a single `Spec`.
     -- We use mapM_ because we don't care about the returned value, just the effect of these tests.
     mapM_ (roundTripTestForInputFile ProseMirror Markdown normalizeJson) inputFiles
+  describe "Markdown -> Automerge -> Markdown" $ do
+    let inputFiles = map buildMdFilePathForCase ["apostrophes-and-dashes", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "marks", "lists", "quotes/basic"]
+    mapM_ (roundTripTestForInputFile Markdown Automerge id) inputFiles
 
 buildMdFilePathForCase :: FilePath -> FilePath
 buildMdFilePathForCase caseSubFolder = baseDir </> "doc.md"
@@ -66,6 +69,7 @@ roundTripTestForInputFile ioFormat intermediaryFormat normalizer filePath = it f
     getFormatExtension :: Format -> String
     getFormatExtension Markdown = "md"
     getFormatExtension ProseMirror = "json"
+    getFormatExtension Automerge = "json"
     getFormatExtension Pandoc = "txt"
     -- TODO: If needed, handle more formats.
     getFormatExtension _ = undefined
