@@ -30,7 +30,7 @@ spec = do
     -- We use mapM_ because we don't care about the returned value, just the effect of these tests.
     mapM_ (roundTripTestForInputFile ProseMirror Markdown normalizeJson) inputFiles
   describe "Markdown -> Automerge -> Markdown" $ do
-    let inputFiles = map buildMdFilePathForCase ["apostrophes-and-dashes", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "marks", "lists", "quotes/basic"]
+    let inputFiles = map buildMdFilePathForCase ["apostrophes-and-dashes", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "images-and-figures", "marks", "lists", "quotes/basic"]
     mapM_ (roundTripTestForInputFile Markdown Automerge id) inputFiles
 
 buildMdFilePathForCase :: FilePath -> FilePath
