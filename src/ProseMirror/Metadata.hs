@@ -1,5 +1,6 @@
 module ProseMirror.Metadata (addDocFrontMatter, docFrontMatter, writeDocFrontMatter) where
 
+import Control.Monad ((<=<))
 import Markdown.PandocWriter (writeFrontMatter)
 import qualified ProseMirror.Model as PM (Block (..), BlockNode (..), FrontMatter, Node (..), PMDoc (..))
 import ProseMirror.PandocTreeShape (dropUnrepresentableContent, reconcileWithProseMirrorModel)
@@ -18,11 +19,11 @@ docFrontMatter _ = Nothing
 
 -- The front matter for the doc's attribute: the document's metadata, prepared and written as front matter.
 writeDocFrontMatter :: (PandocMonad m) => WriterOptions -> Pandoc -> m (Maybe PM.FrontMatter)
-writeDocFrontMatter opts = writeFrontMatter opts . metaOf . prepareForProseMirror . withoutBody
+writeDocFrontMatter opts = writeFrontMatter opts . metaOf <=< prepareForProseMirror . withoutBody
   where
     -- Reconciled with ProseMirror's model, without the content it can't hold.
-    prepareForProseMirror :: Pandoc -> Pandoc
-    prepareForProseMirror = dropUnrepresentableContent . reconcileWithProseMirrorModel
+    prepareForProseMirror :: (PandocMonad m) => Pandoc -> m Pandoc
+    prepareForProseMirror = fmap dropUnrepresentableContent . reconcileWithProseMirrorModel opts
 
     -- Only the metadata is written, so only it is prepared.
     withoutBody :: Pandoc -> Pandoc

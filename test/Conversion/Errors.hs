@@ -45,9 +45,9 @@ spec = do
       (convertToText ProseMirror Markdown Nothing "{\"type\":\"doc\",\"content\":[{\"type\":\"figure\",\"content\":[{\"type\":\"figure_content\",\"content\":[{\"type\":\"image\",\"attrs\":{\"src\":\"a.png\"}}]},{\"type\":\"caption\",\"content\":[{\"type\":\"text\",\"text\":\"One\"}]},{\"type\":\"caption\",\"content\":[{\"type\":\"text\",\"text\":\"Two\"}]}]}]}" >>= errorsOf)
         `shouldReturn` [ReadError ProseMirror "Found orphan inline node"]
 
-    it "fails with an unrepresentable content error, naming each kind once in document order, for blocks ProseMirror can't hold" $
-      (convertToText Markdown ProseMirror Nothing "Term\n: Definition\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n| a line\n\nTerm\n: Definition\n" >>= errorsOf)
-        `shouldReturn` [UnrepresentableContentError (fromList [DefinitionListContent, TableContent, LineBlockContent])]
+    it "fails with an unrepresentable content error for a note in a table" $
+      (convertToText Markdown ProseMirror Nothing "Text.\n\n| a | b[^1] |\n|---|---|\n| 1 | 2 |\n\n[^1]: A note.\n" >>= errorsOf)
+        `shouldReturn` [UnrepresentableContentError (fromList [RawBlockNoteContent])]
 
     it "fails with an unrepresentable content error, naming each kind once in document order, for inlines ProseMirror can't hold" $
       (convertToText Markdown ProseMirror Nothing "~~a~~ [b]{.underline} [c]{.smallcaps} d^2^ H~2~O [e]{.note} $x$ [@doe] <b>f</b> $y$\n" >>= errorsOf)
@@ -69,10 +69,6 @@ spec = do
     it "doesn't fail for an HTML comment within a paragraph" $ do
       result <- convertToText Markdown ProseMirror Nothing "Text <!-- note --> more\n"
       result `shouldSatisfy` isRight
-
-    it "finds the blocks ProseMirror can't hold inside other blocks" $
-      (convertToText Markdown ProseMirror Nothing "> | a | b |\n> |---|---|\n> | 1 | 2 |\n" >>= errorsOf)
-        `shouldReturn` [UnrepresentableContentError (fromList [TableContent])]
 
     it "fails with a write error, naming each element once in document order, for blocks Automerge can't hold" $
       (convertToText Markdown Automerge Nothing "Term\n: Definition\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n| a line\n\n```{=html}\n<b>x</b>\n```\n\nTerm\n: Definition\n" >>= errorsOf)

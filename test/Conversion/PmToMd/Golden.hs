@@ -34,7 +34,8 @@ tests = do
             -- to straight quotes because Pandoc's Ext_smart extension is on in the writer options.
             goldenCase $ "quotes" </> "normalization"
           ],
-        goldenCase "raw-blocks"
+        goldenCase "raw-blocks",
+        goldenCase "raw-markdown-blocks"
       ]
 
 goldenCase :: FilePath -> TestTree

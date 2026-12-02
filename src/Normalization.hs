@@ -11,7 +11,7 @@ import Markdown.FrontMatter (isClosingDelimiter)
 import Markdown.PandocReader (readFrontMatter)
 import ProseMirror.Metadata (writeDocFrontMatter)
 import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableContent, reconcileWithProseMirrorModel)
-import Text.Pandoc (Meta, Pandoc (..), runPure)
+import Text.Pandoc (Meta, Pandoc (..), PandocPure, runPure)
 
 normalizeFrontMatterForProseMirror :: T.Text -> Either (NonEmpty Error) (Maybe T.Text)
 normalizeFrontMatterForProseMirror = first pure . (checkNoClosingDelimiter >=> readMetadata >=> checkRepresentable >=> writeForProseMirror)
@@ -26,15 +26,18 @@ normalizeFrontMatterForProseMirror = first pure . (checkNoClosingDelimiter >=> r
     readMetadata = first (toReadError Markdown) . runPure . readFrontMatter pandocReaderOptions
 
     checkRepresentable :: Meta -> Either Error Meta
-    checkRepresentable meta = case nonEmpty (unrepresentableContent meta) of
-      Nothing -> Right meta
-      Just content -> Left (toUnrepresentableContentError content)
+    checkRepresentable meta = do
+      content <- unrepresentableContent meta
+      maybe (Right meta) (Left . toUnrepresentableContentError) (nonEmpty content)
 
     writeForProseMirror :: Meta -> Either Error (Maybe T.Text)
-    writeForProseMirror = first (toWriteError ProseMirror) . runPure . writeDocFrontMatter pandocWriterOptions . pandocWithMeta
+    writeForProseMirror = runPandocPure . writeDocFrontMatter pandocWriterOptions . pandocWithMeta
 
-    unrepresentableContent :: Meta -> [UnrepresentableContent]
-    unrepresentableContent = findUnrepresentableContent . reconcileWithProseMirrorModel . pandocWithMeta
+    unrepresentableContent :: Meta -> Either Error [UnrepresentableContent]
+    unrepresentableContent = fmap findUnrepresentableContent . runPandocPure . reconcileWithProseMirrorModel pandocWriterOptions . pandocWithMeta
+
+    runPandocPure :: PandocPure a -> Either Error a
+    runPandocPure = first (toWriteError ProseMirror) . runPure
 
     pandocWithMeta :: Meta -> Pandoc
     pandocWithMeta meta = Pandoc meta []

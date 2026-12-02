@@ -1,0 +1,349 @@
+[ Header
+    1
+    ( "raw-markdown-blocks" , [] , [] )
+    [ Str "Raw"
+    , Space
+    , Str "Markdown"
+    , Space
+    , Str "Blocks"
+    ]
+, Header 2 ( "table" , [] , [] ) [ Str "Table" ]
+, Table
+    ( "" , [] , [] )
+    (Caption Nothing [])
+    [ ( AlignLeft , ColWidthDefault )
+    , ( AlignLeft , ColWidthDefault )
+    ]
+    (TableHead
+       ( "" , [] , [] )
+       [ Row
+           ( "" , [] , [] )
+           [ Cell
+               ( "" , [] , [] )
+               AlignDefault
+               (RowSpan 1)
+               (ColSpan 1)
+               [ Plain [ Str "Fruit" ] ]
+           , Cell
+               ( "" , [] , [] )
+               AlignDefault
+               (RowSpan 1)
+               (ColSpan 1)
+               [ Plain [ Str "Color" ] ]
+           ]
+       ])
+    [ TableBody
+        ( "" , [] , [] )
+        (RowHeadColumns 0)
+        []
+        [ Row
+            ( "" , [] , [] )
+            [ Cell
+                ( "" , [] , [] )
+                AlignDefault
+                (RowSpan 1)
+                (ColSpan 1)
+                [ Plain [ Str "Apple" ] ]
+            , Cell
+                ( "" , [] , [] )
+                AlignDefault
+                (RowSpan 1)
+                (ColSpan 1)
+                [ Plain [ Str "Red" ] ]
+            ]
+        ]
+    ]
+    (TableFoot ( "" , [] , [] ) [])
+, Header
+    2
+    ( "definition-list" , [] , [] )
+    [ Str "Definition" , Space , Str "list" ]
+, DefinitionList
+    [ ( [ Str "Term" ]
+      , [ [ Plain [ Str "A" , Space , Str "definition." ] ] ]
+      )
+    ]
+, Header
+    2
+    ( "line-block" , [] , [] )
+    [ Str "Line" , Space , Str "block" ]
+, LineBlock
+    [ [ Str "A" , Space , Str "line" ]
+    , [ Str "Another" , Space , Str "line" ]
+    ]
+, Header
+    2
+    ( "table-in-a-block-quote" , [] , [] )
+    [ Str "Table"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "block"
+    , Space
+    , Str "quote"
+    ]
+, BlockQuote
+    [ Para [ Str "A" , Space , Str "quote." ]
+    , Table
+        ( "" , [] , [] )
+        (Caption Nothing [])
+        [ ( AlignLeft , ColWidthDefault )
+        , ( AlignLeft , ColWidthDefault )
+        ]
+        (TableHead
+           ( "" , [] , [] )
+           [ Row
+               ( "" , [] , [] )
+               [ Cell
+                   ( "" , [] , [] )
+                   AlignDefault
+                   (RowSpan 1)
+                   (ColSpan 1)
+                   [ Plain [ Str "a" ] ]
+               , Cell
+                   ( "" , [] , [] )
+                   AlignDefault
+                   (RowSpan 1)
+                   (ColSpan 1)
+                   [ Plain [ Str "b" ] ]
+               ]
+           ])
+        [ TableBody
+            ( "" , [] , [] )
+            (RowHeadColumns 0)
+            []
+            [ Row
+                ( "" , [] , [] )
+                [ Cell
+                    ( "" , [] , [] )
+                    AlignDefault
+                    (RowSpan 1)
+                    (ColSpan 1)
+                    [ Plain [ Str "1" ] ]
+                , Cell
+                    ( "" , [] , [] )
+                    AlignDefault
+                    (RowSpan 1)
+                    (ColSpan 1)
+                    [ Plain [ Str "2" ] ]
+                ]
+            ]
+        ]
+        (TableFoot ( "" , [] , [] ) [])
+    ]
+, Header
+    2
+    ( "table-in-a-list-item" , [] , [] )
+    [ Str "Table"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "list"
+    , Space
+    , Str "item"
+    ]
+, BulletList
+    [ [ Para [ Str "An" , Space , Str "item" ]
+      , Table
+          ( "" , [] , [] )
+          (Caption Nothing [])
+          [ ( AlignLeft , ColWidthDefault )
+          , ( AlignLeft , ColWidthDefault )
+          ]
+          (TableHead
+             ( "" , [] , [] )
+             [ Row
+                 ( "" , [] , [] )
+                 [ Cell
+                     ( "" , [] , [] )
+                     AlignDefault
+                     (RowSpan 1)
+                     (ColSpan 1)
+                     [ Plain [ Str "a" ] ]
+                 , Cell
+                     ( "" , [] , [] )
+                     AlignDefault
+                     (RowSpan 1)
+                     (ColSpan 1)
+                     [ Plain [ Str "b" ] ]
+                 ]
+             ])
+          [ TableBody
+              ( "" , [] , [] )
+              (RowHeadColumns 0)
+              []
+              [ Row
+                  ( "" , [] , [] )
+                  [ Cell
+                      ( "" , [] , [] )
+                      AlignDefault
+                      (RowSpan 1)
+                      (ColSpan 1)
+                      [ Plain [ Str "1" ] ]
+                  , Cell
+                      ( "" , [] , [] )
+                      AlignDefault
+                      (RowSpan 1)
+                      (ColSpan 1)
+                      [ Plain [ Str "2" ] ]
+                  ]
+              ]
+          ]
+          (TableFoot ( "" , [] , [] ) [])
+      ]
+    ]
+, Header
+    2
+    ( "definition-list-holding-a-table" , [] , [] )
+    [ Str "Definition"
+    , Space
+    , Str "list"
+    , Space
+    , Str "holding"
+    , Space
+    , Str "a"
+    , Space
+    , Str "table"
+    ]
+, DefinitionList
+    [ ( [ Str "Term" ]
+      , [ [ Table
+              ( "" , [] , [] )
+              (Caption Nothing [])
+              [ ( AlignLeft , ColWidthDefault )
+              , ( AlignLeft , ColWidthDefault )
+              ]
+              (TableHead
+                 ( "" , [] , [] )
+                 [ Row
+                     ( "" , [] , [] )
+                     [ Cell
+                         ( "" , [] , [] )
+                         AlignDefault
+                         (RowSpan 1)
+                         (ColSpan 1)
+                         [ Plain [ Str "a" ] ]
+                     , Cell
+                         ( "" , [] , [] )
+                         AlignDefault
+                         (RowSpan 1)
+                         (ColSpan 1)
+                         [ Plain [ Str "b" ] ]
+                     ]
+                 ])
+              [ TableBody
+                  ( "" , [] , [] )
+                  (RowHeadColumns 0)
+                  []
+                  [ Row
+                      ( "" , [] , [] )
+                      [ Cell
+                          ( "" , [] , [] )
+                          AlignDefault
+                          (RowSpan 1)
+                          (ColSpan 1)
+                          [ Plain [ Str "1" ] ]
+                      , Cell
+                          ( "" , [] , [] )
+                          AlignDefault
+                          (RowSpan 1)
+                          (ColSpan 1)
+                          [ Plain [ Str "2" ] ]
+                      ]
+                  ]
+              ]
+              (TableFoot ( "" , [] , [] ) [])
+          ]
+        ]
+      )
+    ]
+, Header
+    2
+    ( "table-in-a-note" , [] , [] )
+    [ Str "Table"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "note"
+    ]
+, Para
+    [ Str "Text"
+    , Space
+    , Str "with"
+    , Space
+    , Str "a"
+    , Space
+    , Str "note"
+    , Space
+    , Str "holding"
+    , Space
+    , Str "a"
+    , Space
+    , Str "table."
+    , Note
+        [ Para
+            [ Str "A"
+            , Space
+            , Str "note"
+            , Space
+            , Str "with"
+            , Space
+            , Str "a"
+            , Space
+            , Str "table:"
+            ]
+        , Table
+            ( "" , [] , [] )
+            (Caption Nothing [])
+            [ ( AlignLeft , ColWidthDefault )
+            , ( AlignLeft , ColWidthDefault )
+            ]
+            (TableHead
+               ( "" , [] , [] )
+               [ Row
+                   ( "" , [] , [] )
+                   [ Cell
+                       ( "" , [] , [] )
+                       AlignDefault
+                       (RowSpan 1)
+                       (ColSpan 1)
+                       [ Plain [ Str "a" ] ]
+                   , Cell
+                       ( "" , [] , [] )
+                       AlignDefault
+                       (RowSpan 1)
+                       (ColSpan 1)
+                       [ Plain [ Str "b" ] ]
+                   ]
+               ])
+            [ TableBody
+                ( "" , [] , [] )
+                (RowHeadColumns 0)
+                []
+                [ Row
+                    ( "" , [] , [] )
+                    [ Cell
+                        ( "" , [] , [] )
+                        AlignDefault
+                        (RowSpan 1)
+                        (ColSpan 1)
+                        [ Plain [ Str "1" ] ]
+                    , Cell
+                        ( "" , [] , [] )
+                        AlignDefault
+                        (RowSpan 1)
+                        (ColSpan 1)
+                        [ Plain [ Str "2" ] ]
+                    ]
+                ]
+            ]
+            (TableFoot ( "" , [] , [] ) [])
+        ]
+    ]
+]

@@ -41,7 +41,8 @@ tests = do
             -- Curly quote characters in the Markdown parse as `Quoted` just like straight ones.
             goldenCase $ "quotes" </> "normalization"
           ],
-        goldenCase "raw-blocks"
+        goldenCase "raw-blocks",
+        goldenCase "raw-markdown-blocks"
       ]
 
 goldenCase :: FilePath -> TestTree

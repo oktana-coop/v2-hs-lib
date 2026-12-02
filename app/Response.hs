@@ -22,9 +22,7 @@ errorOutput (UnrepresentableContentError content) =
 errorOutput (PatchError message) = ErrorOutput "patchError" message []
 
 contentName :: UnrepresentableContent -> T.Text
-contentName TableContent = "tables"
-contentName DefinitionListContent = "definitionLists"
-contentName LineBlockContent = "lineBlocks"
+contentName RawBlockNoteContent = "rawBlockNotes"
 contentName StrikeoutContent = "strikeout"
 contentName UnderlineContent = "underline"
 contentName SmallCapsContent = "smallCaps"

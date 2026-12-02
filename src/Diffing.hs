@@ -2,6 +2,7 @@
 
 module Diffing (ProseMirrorDiff, proseMirrorDiff, diffForProseMirror) where
 
+import Control.Monad ((<=<))
 import Conversion (pandocWriterOptions, readDocuments, toUnrepresentableContentError, toWriteError)
 import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Bifunctor (first)
@@ -68,7 +69,10 @@ diffForProseMirror options (beforeDoc, afterDoc) = do
   pure (afterFrontMatter, getAnnotatedTree options preparedBefore preparedAfter)
   where
     prepare :: Pandoc -> Either Error Pandoc
-    prepare = fmap dropDetailsLostInProseMirror . checkRepresentable . reconcileWithProseMirrorModel . withoutKeyOutline
+    prepare = fmap dropDetailsLostInProseMirror . checkRepresentable <=< reconcile . withoutKeyOutline
+
+    reconcile :: Pandoc -> Either Error Pandoc
+    reconcile = runPandocPure . reconcileWithProseMirrorModel pandocWriterOptions
 
     checkRepresentable :: Pandoc -> Either Error Pandoc
     checkRepresentable doc = case nonEmpty (findUnrepresentableContent doc) of

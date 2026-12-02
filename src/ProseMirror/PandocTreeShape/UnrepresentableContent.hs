@@ -1,13 +1,12 @@
 module ProseMirror.PandocTreeShape.UnrepresentableContent (UnrepresentableContent (..), maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent, findUnrepresentableContent, findUnrepresentableMetadataContent, findUnrepresentableBlocks, findUnrepresentableInlines, dropUnrepresentableContent) where
 
 import Data.Maybe (isJust, maybeToList)
+import ProseMirror.PandocTreeShape.RawMarkdown (isSupportedBlock, holdsNotes)
 import Text.Pandoc.Definition as Pandoc (Block (..), Inline (..), Meta, Pandoc (..))
 import Text.Pandoc.Walk (query, walk)
 
 data UnrepresentableContent
-  = TableContent
-  | DefinitionListContent
-  | LineBlockContent
+  = RawBlockNoteContent
   | StrikeoutContent
   | UnderlineContent
   | SmallCapsContent
@@ -21,11 +20,10 @@ data UnrepresentableContent
   deriving (Show, Eq, Ord)
 
 maybeUnrepresentableBlockContent :: Pandoc.Block -> Maybe UnrepresentableContent
-maybeUnrepresentableBlockContent block = case block of
-  Pandoc.Table {} -> Just TableContent
-  Pandoc.LineBlock _ -> Just LineBlockContent
-  Pandoc.DefinitionList _ -> Just DefinitionListContent
-  _ -> Nothing
+maybeUnrepresentableBlockContent block
+  -- Unsupported blocks are rendered as Markdown, except the ones holding notes.
+  | not (isSupportedBlock block) && holdsNotes block = Just RawBlockNoteContent
+  | otherwise = Nothing
 
 maybeUnrepresentableInlineContent :: Pandoc.Inline -> Maybe UnrepresentableContent
 maybeUnrepresentableInlineContent inline = case inline of
@@ -61,7 +59,7 @@ findUnrepresentableInlines :: Pandoc.Pandoc -> [Pandoc.Inline]
 findUnrepresentableInlines = query (\inline -> [inline | isUnrepresentableInline inline])
 
 dropUnrepresentableContent :: Pandoc.Pandoc -> Pandoc.Pandoc
-dropUnrepresentableContent = walk (filter (not . isUnrepresentableBlock)) . walk (filter (not . isUnrepresentableInline))
+dropUnrepresentableContent = walk (filter (not . isUnrepresentableInline)) . walk (filter (not . isUnrepresentableBlock))
 
 isUnrepresentableBlock :: Pandoc.Block -> Bool
 isUnrepresentableBlock = isJust . maybeUnrepresentableBlockContent

@@ -27,19 +27,19 @@ spec = do
                          ReadError ProseMirror "Unexpected end-of-input, expecting JSON value or ]"
                        ]
 
-    it "fails with an unrepresentable content error for blocks ProseMirror can't represent" $
-      (proseMirrorDiff Markdown "Before.\n" "| a | b |\n|---|---|\n| 1 | 2 |\n" >>= errorsOf)
-        `shouldReturn` [UnrepresentableContentError (fromList [TableContent])]
-
     it "fails with an unrepresentable content error for inlines ProseMirror can't represent" $
       (proseMirrorDiff Markdown "Before.\n" "Energy $E = mc^2$.\n" >>= errorsOf)
         `shouldReturn` [UnrepresentableContentError (fromList [MathContent])]
+
+    it "fails with an unrepresentable content error for a note in a definition list" $
+      (proseMirrorDiff Markdown "Before.\n" "Term\n:   A definition.[^1]\n\n[^1]: A note.\n" >>= errorsOf)
+        `shouldReturn` [UnrepresentableContentError (fromList [RawBlockNoteContent])]
 
     it "fails with an unrepresentable content error for a note in the metadata" $
       (proseMirrorDiff Markdown "Before.\n" "---\ntitle: A title[^1]\n---\n\nText.\n\n[^1]: A note.\n" >>= errorsOf)
         `shouldReturn` [UnrepresentableContentError (fromList [MetadataNoteContent])]
 
   describe "proseMirrorSteps" $ do
-    it "fails with an unrepresentable content error for blocks ProseMirror can't represent" $
-      (proseMirrorSteps ProseMirror Markdown proseMirrorHello "Hello\n\n| a | b |\n|---|---|\n| 1 | 2 |\n" >>= errorsOf)
-        `shouldReturn` [UnrepresentableContentError (fromList [TableContent])]
+    it "fails with an unrepresentable content error for inlines ProseMirror can't represent" $
+      (proseMirrorSteps ProseMirror Markdown proseMirrorHello "Hello\n\nEnergy $E = mc^2$.\n" >>= errorsOf)
+        `shouldReturn` [UnrepresentableContentError (fromList [MathContent])]

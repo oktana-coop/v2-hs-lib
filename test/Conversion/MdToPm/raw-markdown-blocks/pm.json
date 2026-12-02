@@ -1,0 +1,250 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "Raw Markdown Blocks",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Table",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "markdown"
+      },
+      "content": [
+        {
+          "text": "  Fruit   Color\n  ------- -------\n  Apple   Red",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Definition list",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "markdown"
+      },
+      "content": [
+        {
+          "text": "Term\n: A definition.",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Line block",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "markdown"
+      },
+      "content": [
+        {
+          "text": "| A line\n| Another line",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Table in a block quote",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "text": "A quote.",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        },
+        {
+          "attrs": {
+            "format": "markdown"
+          },
+          "content": [
+            {
+              "text": "  a   b\n  --- ---\n  1   2",
+              "type": "text"
+            }
+          ],
+          "type": "raw_block"
+        }
+      ],
+      "type": "blockquote"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Table in a list item",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "An item",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "attrs": {
+                "format": "markdown"
+              },
+              "content": [
+                {
+                  "text": "  a   b\n  --- ---\n  1   2",
+                  "type": "text"
+                }
+              ],
+              "type": "raw_block"
+            }
+          ],
+          "type": "list_item"
+        }
+      ],
+      "type": "bullet_list"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Definition list holding a table",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "markdown"
+      },
+      "content": [
+        {
+          "text": "Term\n\n: \n    a   b\n    --- ---\n    1   2",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Table in a note",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Text with a note holding a table.",
+          "type": "text"
+        },
+        {
+          "attrs": {
+            "id": "1"
+          },
+          "type": "note_ref"
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "attrs": {
+        "id": "1"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "text": "A note with a table:",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        },
+        {
+          "attrs": {
+            "format": "markdown"
+          },
+          "content": [
+            {
+              "text": "  a   b\n  --- ---\n  1   2",
+              "type": "text"
+            }
+          ],
+          "type": "raw_block"
+        }
+      ],
+      "type": "note_content"
+    }
+  ],
+  "type": "doc"
+}

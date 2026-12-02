@@ -27,7 +27,7 @@ writeProseMirror opts document = do
   -- The doc's metadata is the document's, not the tree's.
   frontMatter <- writeDocFrontMatter opts document
   -- Some steps yield their result inside the Pandoc monad, so we compose with Kleisli (`<=<`).
-  pmDoc <- (convertToPMDoc <=< reportAndDropUnrepresentableContent . reconcileWithProseMirrorModel) document
+  pmDoc <- (convertToPMDoc <=< reportAndDropUnrepresentableContent <=< reconcileWithProseMirrorModel opts) document
   pure (pmDocToJSONText (addFrontMatter frontMatter pmDoc))
   where
     -- Like Pandoc's writers, reports the content the format can't hold and leaves it out.

@@ -1,7 +1,7 @@
 module Conversion.ReaderAgreement (tests) where
 
 import Control.Monad (filterM)
-import Conversion (pandocReaderOptions, readFrom)
+import Conversion (pandocReaderOptions, pandocWriterOptions, readFrom)
 import Conversion.Utils (toTextFormat)
 import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
@@ -14,7 +14,7 @@ import System.FilePath (takeFileName, (</>))
 import Test.Hspec (Spec, describe, it, shouldBe)
 import Test.Tasty (TestTree)
 import Test.Tasty.Hspec (testSpec)
-import Text.Pandoc (Pandoc, handleError)
+import Text.Pandoc (handleError)
 import Text.Pandoc.Class (runIO)
 
 tests :: IO TestTree
@@ -49,8 +49,5 @@ agreementTestForMarkdownFile markdownFile = it markdownFile $ do
 
 readAsTree :: Format -> T.Text -> IO (Tree DocNode)
 readAsTree format text = do
-  doc <- runIO (readFrom format pandocReaderOptions text) >>= handleError
-  pure (toTree (normalize doc))
-  where
-    normalize :: Pandoc -> Pandoc
-    normalize = dropDetailsLostInProseMirror . reconcileWithProseMirrorModel
+  doc <- runIO (readFrom format pandocReaderOptions text >>= reconcileWithProseMirrorModel pandocWriterOptions) >>= handleError
+  pure (toTree (dropDetailsLostInProseMirror doc))

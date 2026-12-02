@@ -116,7 +116,8 @@ tests = do
           "raw-blocks"
           [ goldenCase $ "raw-blocks" </> "add-raw-block",
             goldenCase $ "raw-blocks" </> "edit-raw-block",
-            goldenCase $ "raw-blocks" </> "delete-raw-block"
+            goldenCase $ "raw-blocks" </> "delete-raw-block",
+            goldenCase $ "raw-blocks" </> "edit-table-cell"
           ],
         testGroup
           "readability"

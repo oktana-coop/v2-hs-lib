@@ -1,0 +1,65 @@
+{
+  "decorations": [
+    {
+      "node": {
+        "text": "Red",
+        "type": "text"
+      },
+      "pos": 71,
+      "type": "widget"
+    },
+    {
+      "attrs": {
+        "class": "diff-insert",
+        "nodeName": null,
+        "style": null
+      },
+      "from": 71,
+      "to": 76,
+      "type": "inline"
+    }
+  ],
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "text": "A Heading 1",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "A paragraph",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "attrs": {
+          "format": "markdown"
+        },
+        "content": [
+          {
+            "text": "  Fruit   Color\n  ------- -------\n  Apple   ",
+            "type": "text"
+          },
+          {
+            "text": "Green",
+            "type": "text"
+          }
+        ],
+        "type": "raw_block"
+      }
+    ],
+    "type": "doc"
+  },
+  "metadataDiff": []
+}

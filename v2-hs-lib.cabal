@@ -57,6 +57,7 @@ library
       ProseMirror.PandocTreeShape.ImageAlt
       ProseMirror.PandocTreeShape.ImplicitFigure
       ProseMirror.PandocTreeShape.OrderedListAttrs
+      ProseMirror.PandocTreeShape.RawMarkdown
       ProseMirror.PandocTreeShape.UnrepresentableContent
       ProseMirror.PandocTreeShape.ListSpacing
       ProseMirror.PandocTreeShape.FigureContent.GroupedInlines
