@@ -28,7 +28,7 @@
         },
         "content": [
           {
-            "text": "  Fruit   Color\n  ------- -------\n  Apple   Green",
+            "text": "| Fruit | Color |\n|-------|-------|\n| Apple | Green |",
             "type": "text"
           }
         ],
@@ -39,17 +39,17 @@
   },
   "steps": [
     {
-      "from": 71,
+      "from": 73,
       "slice": {
         "content": [
           {
-            "text": "Green",
+            "text": "Green ",
             "type": "text"
           }
         ]
       },
       "stepType": "replace",
-      "to": 74
+      "to": 79
     }
   ]
 }

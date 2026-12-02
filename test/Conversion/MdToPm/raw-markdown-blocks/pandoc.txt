@@ -11,8 +11,8 @@
 , Table
     ( "" , [] , [] )
     (Caption Nothing [])
-    [ ( AlignLeft , ColWidthDefault )
-    , ( AlignLeft , ColWidthDefault )
+    [ ( AlignDefault , ColWidthDefault )
+    , ( AlignDefault , ColWidthDefault )
     ]
     (TableHead
        ( "" , [] , [] )
@@ -89,8 +89,8 @@
     , Table
         ( "" , [] , [] )
         (Caption Nothing [])
-        [ ( AlignLeft , ColWidthDefault )
-        , ( AlignLeft , ColWidthDefault )
+        [ ( AlignDefault , ColWidthDefault )
+        , ( AlignDefault , ColWidthDefault )
         ]
         (TableHead
            ( "" , [] , [] )
@@ -151,8 +151,8 @@
       , Table
           ( "" , [] , [] )
           (Caption Nothing [])
-          [ ( AlignLeft , ColWidthDefault )
-          , ( AlignLeft , ColWidthDefault )
+          [ ( AlignDefault , ColWidthDefault )
+          , ( AlignDefault , ColWidthDefault )
           ]
           (TableHead
              ( "" , [] , [] )
@@ -214,8 +214,8 @@
       , [ [ Table
               ( "" , [] , [] )
               (Caption Nothing [])
-              [ ( AlignLeft , ColWidthDefault )
-              , ( AlignLeft , ColWidthDefault )
+              [ ( AlignDefault , ColWidthDefault )
+              , ( AlignDefault , ColWidthDefault )
               ]
               (TableHead
                  ( "" , [] , [] )
@@ -301,8 +301,8 @@
         , Table
             ( "" , [] , [] )
             (Caption Nothing [])
-            [ ( AlignLeft , ColWidthDefault )
-            , ( AlignLeft , ColWidthDefault )
+            [ ( AlignDefault , ColWidthDefault )
+            , ( AlignDefault , ColWidthDefault )
             ]
             (TableHead
                ( "" , [] , [] )

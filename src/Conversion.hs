@@ -26,7 +26,7 @@ import Text.Pandoc (Pandoc, PandocError (PandocShouldNeverHappenError, PandocSom
 import Text.Pandoc.Class (runIO, runPure, setResourcePath)
 import qualified Text.Pandoc.Definition as PandocDef
 import Text.Pandoc.Error (renderError)
-import Text.Pandoc.Extensions (Extension (Ext_fenced_code_blocks, Ext_footnotes, Ext_markdown_in_html_blocks, Ext_yaml_metadata_block), disableExtension, enableExtension, pandocExtensions)
+import Text.Pandoc.Extensions (Extension (Ext_fenced_code_blocks, Ext_footnotes, Ext_markdown_in_html_blocks, Ext_multiline_tables, Ext_simple_tables, Ext_yaml_metadata_block), disableExtension, enableExtension, pandocExtensions)
 import Text.Pandoc.Logging (LogMessage (BlockNotRendered, InlineNotRendered))
 import Text.Pandoc.PDF (makePDF)
 import Text.Pandoc.SelfContained (makeSelfContained)
@@ -117,10 +117,29 @@ toReadError format pandocError
 -- TODO: Investigate why, in theory `def` includes fenced code blocks too,
 -- so we must understand why it needs this special treatment.
 pandocReaderOptions :: ReaderOptions
-pandocReaderOptions = def {readerExtensions = disableExtension Ext_markdown_in_html_blocks $ enableExtension Ext_footnotes $ enableExtension Ext_fenced_code_blocks $ enableExtension Ext_yaml_metadata_block pandocExtensions}
+pandocReaderOptions =
+  def
+    { readerExtensions =
+        disableExtension Ext_markdown_in_html_blocks
+          . enableExtension Ext_footnotes
+          . enableExtension Ext_fenced_code_blocks
+          . enableExtension Ext_yaml_metadata_block
+          $ pandocExtensions
+    }
 
 pandocWriterOptions :: WriterOptions
-pandocWriterOptions = def {writerWrapText = WrapPreserve, writerExtensions = enableExtension Ext_footnotes $ enableExtension Ext_fenced_code_blocks $ enableExtension Ext_yaml_metadata_block pandocExtensions}
+pandocWriterOptions =
+  def
+    { writerWrapText = WrapPreserve,
+      writerExtensions =
+        -- Tables are written as pipe tables, which most Markdown tools read, or as grid tables when pipes can't hold them.
+        disableExtension Ext_simple_tables
+          . disableExtension Ext_multiline_tables
+          . enableExtension Ext_footnotes
+          . enableExtension Ext_fenced_code_blocks
+          . enableExtension Ext_yaml_metadata_block
+          $ pandocExtensions
+    }
 
 writeTo :: Format -> Maybe FilePath -> Pandoc -> PandocIO BL.ByteString
 writeTo outputFormat maybeResourcePath doc = do

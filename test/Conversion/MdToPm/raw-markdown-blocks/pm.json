@@ -30,7 +30,7 @@
       },
       "content": [
         {
-          "text": "  Fruit   Color\n  ------- -------\n  Apple   Red",
+          "text": "| Fruit | Color |\n|-------|-------|\n| Apple | Red   |",
           "type": "text"
         }
       ],
@@ -113,7 +113,7 @@
           },
           "content": [
             {
-              "text": "  a   b\n  --- ---\n  1   2",
+              "text": "| a   | b   |\n|-----|-----|\n| 1   | 2   |",
               "type": "text"
             }
           ],
@@ -153,7 +153,7 @@
               },
               "content": [
                 {
-                  "text": "  a   b\n  --- ---\n  1   2",
+                  "text": "| a   | b   |\n|-----|-----|\n| 1   | 2   |",
                   "type": "text"
                 }
               ],
@@ -183,7 +183,7 @@
       },
       "content": [
         {
-          "text": "Term\n\n: \n    a   b\n    --- ---\n    1   2",
+          "text": "Term\n\n: | a   | b   |\n  |-----|-----|\n  | 1   | 2   |",
           "type": "text"
         }
       ],
@@ -236,7 +236,7 @@
           },
           "content": [
             {
-              "text": "  a   b\n  --- ---\n  1   2",
+              "text": "| a   | b   |\n|-----|-----|\n| 1   | 2   |",
               "type": "text"
             }
           ],

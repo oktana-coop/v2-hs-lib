@@ -2,7 +2,7 @@
 , Header 2 ( "" , [] , [] ) [ Str "Table" ]
 , RawBlock
     (Format "markdown")
-    "  Fruit   Color\n  ------- -------\n  Apple   Red"
+    "| Fruit | Color |\n|-------|-------|\n| Apple | Red   |"
 , Header 2 ( "" , [] , [] ) [ Str "Definition list" ]
 , RawBlock (Format "markdown") "Term\n: A definition."
 , Header 2 ( "" , [] , [] ) [ Str "Line block" ]
@@ -10,25 +10,31 @@
 , Header 2 ( "" , [] , [] ) [ Str "Table in a block quote" ]
 , BlockQuote
     [ Para [ Str "A quote." ]
-    , RawBlock (Format "markdown") "  a   b\n  --- ---\n  1   2"
+    , RawBlock
+        (Format "markdown")
+        "| a   | b   |\n|-----|-----|\n| 1   | 2   |"
     ]
 , Header 2 ( "" , [] , [] ) [ Str "Table in a list item" ]
 , BulletList
     [ [ Para [ Str "An item" ]
-      , RawBlock (Format "markdown") "  a   b\n  --- ---\n  1   2"
+      , RawBlock
+          (Format "markdown")
+          "| a   | b   |\n|-----|-----|\n| 1   | 2   |"
       ]
     ]
 , Header
     2 ( "" , [] , [] ) [ Str "Definition list holding a table" ]
 , RawBlock
     (Format "markdown")
-    "Term\n\n: \n    a   b\n    --- ---\n    1   2"
+    "Term\n\n: | a   | b   |\n  |-----|-----|\n  | 1   | 2   |"
 , Header 2 ( "" , [] , [] ) [ Str "Table in a note" ]
 , Para
     [ Str "Text with a note holding a table."
     , Note
         [ Para [ Str "A note with a table:" ]
-        , RawBlock (Format "markdown") "  a   b\n  --- ---\n  1   2"
+        , RawBlock
+            (Format "markdown")
+            "| a   | b   |\n|-----|-----|\n| 1   | 2   |"
         ]
     ]
 ]

@@ -57,7 +57,7 @@ spec = do
 
     it "keeps a table in the doc's attribute, as the Markdown writer writes it" $ do
       pmJson <- toTextFormat Markdown ProseMirror "---\nabstract: |\n  | a | b |\n  |---|---|\n  | 1 | 2 |\n---\n\nBody.\n"
-      pmDocFrontMatter pmJson `shouldBe` Just "abstract: |\n  a   b\n  --- ---\n  1   2\n"
+      pmDocFrontMatter pmJson `shouldBe` Just "abstract: |\n  | a   | b   |\n  |-----|-----|\n  | 1   | 2   |\n"
 
   describe "Normalization cases -> ProseMirror" $
     forM_ metaNormalizationCases $ \normalizationCase ->

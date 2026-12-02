@@ -2,10 +2,10 @@
   "decorations": [
     {
       "node": {
-        "text": "Red",
+        "text": "Red   ",
         "type": "text"
       },
-      "pos": 71,
+      "pos": 73,
       "type": "widget"
     },
     {
@@ -14,8 +14,8 @@
         "nodeName": null,
         "style": null
       },
-      "from": 71,
-      "to": 76,
+      "from": 73,
+      "to": 79,
       "type": "inline"
     }
   ],
@@ -48,11 +48,15 @@
         },
         "content": [
           {
-            "text": "  Fruit   Color\n  ------- -------\n  Apple   ",
+            "text": "| Fruit | Color |\n|-------|-------|\n| Apple | ",
             "type": "text"
           },
           {
-            "text": "Green",
+            "text": "Green ",
+            "type": "text"
+          },
+          {
+            "text": "|",
             "type": "text"
           }
         ],
