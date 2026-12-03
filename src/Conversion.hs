@@ -1,5 +1,6 @@
 module Conversion (convertFromAutomerge, convertToAutomerge, convertToBinary, convertToText, readFrom, readDocument, readDocuments, toReadError, toUnrepresentableContentError, toWriteError, pandocReaderOptions, pandocWriterOptions, Format (..)) where
 
+import Control.Monad ((<=<))
 import Control.Monad.Catch (MonadMask)
 import Control.Monad.Except (throwError)
 import Control.Monad.Trans (MonadIO (..))
@@ -20,7 +21,7 @@ import Metadata.KeyOutline (stripTempMetaOutlineKey)
 import PandocReader as AutomergePandoc.PandocReader (readAutomerge)
 import PandocWriter as AutomergePandoc.PandocWriter (writeAutomerge)
 import ProseMirror.PandocReader (readProseMirror)
-import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableMetadataContent, maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent)
+import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableMetadataContent, maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent, renderUnsupportedBlocksAsMarkdown)
 import ProseMirror.PandocWriter (writeProseMirror)
 import Text.Pandoc (Pandoc, PandocError (PandocShouldNeverHappenError, PandocSomeError, PandocUnknownReaderError), PandocIO, PandocMonad, ReaderOptions, WrapOption (WrapPreserve), WriterOptions (writerWrapText), def, readHtml, readJSON, readNative, readerExtensions, writerExtensions, writerTemplate)
 import Text.Pandoc.Class (runIO, runPure, setResourcePath)
@@ -67,7 +68,7 @@ writeHtml embedResources opts doc = do
 
 -- An empty comment holds no content; Pandoc's Markdown writer writes one again wherever it separates two blocks.
 writeAutomergeSpans :: (PandocMonad m) => WriterOptions -> Pandoc -> m T.Text
-writeAutomergeSpans options = writeAutomerge options . dropEmptyHtmlComments
+writeAutomergeSpans options = writeAutomerge options . dropEmptyHtmlComments <=< renderUnsupportedBlocksAsMarkdown options
 
 encodeTextWriter :: (PandocMonad m) => (WriterOptions -> Pandoc -> m T.Text) -> WriterOptions -> Pandoc -> m BL.ByteString
 encodeTextWriter writer opts doc = fmap (BL.fromStrict . TE.encodeUtf8) (writer opts doc)

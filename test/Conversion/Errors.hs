@@ -71,16 +71,12 @@ spec = do
       result `shouldSatisfy` isRight
 
     it "fails with a write error, naming each element once in document order, for blocks Automerge can't hold" $
-      (convertToText Markdown Automerge Nothing "Term\n: Definition\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n| a line\n\n```{=html}\n<b>x</b>\n```\n\nTerm\n: Definition\n" >>= errorsOf)
-        `shouldReturn` [WriteError Automerge "The Automerge writer left out: DefinitionList, Table, LineBlock, RawBlock"]
+      (convertToText Markdown Automerge Nothing "::: aside\nText.\n:::\n\n| a | b |\n|---|---|\n| 1[^1] | 2 |\n\n::: aside\nMore text.\n:::\n\n[^1]: A note.\n" >>= errorsOf)
+        `shouldReturn` [WriteError Automerge "The Automerge writer left out: Div, Table"]
 
     it "fails with a write error, naming each element once in document order, for inlines Automerge can't hold" $
       (convertToText Markdown Automerge Nothing "~~a~~ [b]{.underline} [c]{.smallcaps} d^2^ H~2~O [e]{.note} $x$ [@doe] <b>f</b> $y$\n" >>= errorsOf)
         `shouldReturn` [WriteError Automerge "The Automerge writer left out: Strikeout, Underline, SmallCaps, Superscript, Subscript, Span, Math, Cite, RawInline"]
-
-    it "fails with a write error for an HTML comment with text, which Automerge can't hold" $
-      (convertToText Markdown Automerge Nothing "Text.\n\n<!-- A note to self -->\n" >>= errorsOf)
-        `shouldReturn` [WriteError Automerge "The Automerge writer left out: RawBlock"]
 
     it "doesn't fail an Automerge conversion for empty HTML comments" $ do
       result <- convertToText Markdown Automerge Nothing "- An item\n\n<!-- -->\n\n    A code block\n\nText <!-- --> more.\n"
