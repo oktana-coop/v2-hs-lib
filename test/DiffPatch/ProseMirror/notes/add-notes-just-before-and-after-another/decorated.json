@@ -89,7 +89,7 @@
           },
           {
             "attrs": {
-              "id": "1"
+              "noteId": "1"
             },
             "type": "note_ref"
           },
@@ -116,7 +116,7 @@
     {
       "node": {
         "attrs": {
-          "id": "1"
+          "noteId": "1"
         },
         "content": [
           {
@@ -167,7 +167,7 @@
           },
           {
             "attrs": {
-              "id": "1"
+              "noteId": "1"
             },
             "type": "note_ref"
           },
@@ -177,7 +177,7 @@
           },
           {
             "attrs": {
-              "id": "2"
+              "noteId": "2"
             },
             "type": "note_ref"
           },
@@ -187,7 +187,7 @@
           },
           {
             "attrs": {
-              "id": "3"
+              "noteId": "3"
             },
             "type": "note_ref"
           },
@@ -200,7 +200,7 @@
       },
       {
         "attrs": {
-          "id": "1"
+          "noteId": "1"
         },
         "content": [
           {
@@ -217,7 +217,7 @@
       },
       {
         "attrs": {
-          "id": "2"
+          "noteId": "2"
         },
         "content": [
           {
@@ -234,7 +234,7 @@
       },
       {
         "attrs": {
-          "id": "3"
+          "noteId": "3"
         },
         "content": [
           {

@@ -11,7 +11,7 @@
     {
       "node": {
         "attrs": {
-          "id": "1"
+          "noteId": "1"
         },
         "type": "note_ref"
       },
@@ -29,7 +29,7 @@
     {
       "node": {
         "attrs": {
-          "id": "1"
+          "noteId": "1"
         },
         "content": [
           {

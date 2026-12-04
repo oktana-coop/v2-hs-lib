@@ -209,7 +209,7 @@
         },
         {
           "attrs": {
-            "id": "1"
+            "noteId": "1"
           },
           "type": "note_ref"
         }
@@ -218,7 +218,7 @@
     },
     {
       "attrs": {
-        "id": "1"
+        "noteId": "1"
       },
       "content": [
         {

@@ -68,7 +68,7 @@ newtype NoteId = NoteId T.Text deriving (Show, Eq)
 
 instance FromJSON NoteId where
   parseJSON = withText "NoteId" $ \t -> do
-    noteId <- parseNonEmpty "id" t
+    noteId <- parseNonEmpty "noteId" t
     pure $ NoteId noteId
 
 data NodeType
@@ -260,14 +260,14 @@ instance FromJSON Node where
         nAttrs <- (v .:? "attrs" :: Parser (Maybe Object))
         case nAttrs of
           Just attrs -> do
-            noteId <- (attrs .: "id" :: Parser NoteId)
+            noteId <- (attrs .: "noteId" :: Parser NoteId)
             pure $ InlineNode $ NoteRef noteId
           Nothing -> fail "Could not find note ref attrs"
       NoteContentType -> do
         nAttrs <- (v .:? "attrs" :: Parser (Maybe Object))
         case nAttrs of
           Just attrs -> do
-            noteId <- (attrs .: "id" :: Parser NoteId)
+            noteId <- (attrs .: "noteId" :: Parser NoteId)
             pure $ BlockNode $ PMBlock {block = NoteContent noteId, content = children}
           Nothing -> fail "Could not find note ref attrs"
 
@@ -291,12 +291,12 @@ instance ToJSON Node where
     Figure -> object ["type" .= toJSON FigureType, "content" .= children]
     FigureContent -> object ["type" .= toJSON FigureContentType, "content" .= children]
     Caption -> object ["type" .= toJSON CaptionType, "content" .= children]
-    NoteContent (NoteId noteId) -> object ["type" .= toJSON NoteContentType, "content" .= children, "attrs" .= object ["id" .= toJSON noteId]]
+    NoteContent (NoteId noteId) -> object ["type" .= toJSON NoteContentType, "content" .= children, "attrs" .= object ["noteId" .= toJSON noteId]]
 
 instance ToJSON InlineNode where
   toJSON (InlineText textNode) = toJSON textNode
   toJSON (InlineImage img) = object ["type" .= toJSON ImageType, "attrs" .= toJSON img]
-  toJSON (NoteRef (NoteId noteId)) = object ["type" .= toJSON NoteRefType, "attrs" .= object ["id" .= toJSON noteId]]
+  toJSON (NoteRef (NoteId noteId)) = object ["type" .= toJSON NoteRefType, "attrs" .= object ["noteId" .= toJSON noteId]]
 
 isRootBlockNode :: Node -> Bool
 isRootBlockNode blockNode = nodeType blockNode == DocType
