@@ -197,7 +197,7 @@ treeMarkToPMMark :: RichText.Mark -> PM.Mark
 treeMarkToPMMark RichText.EmphMark = PM.Emphasis
 treeMarkToPMMark RichText.StrongMark = PM.Strong
 treeMarkToPMMark (RichText.LinkMark (RichText.Link _ (linkUrl, linkTitle))) = PM.LinkMark PM.Link {PM.url = linkUrl, PM.linkTitle = linkTitle}
-treeMarkToPMMark RichText.CodeMark = PM.Code
+treeMarkToPMMark (RichText.CodeMark _) = PM.Code
 
 pmTreeFromPMDoc :: PM.PMDoc -> PMTree
 pmTreeFromPMDoc (PM.PMDoc rootNode) = unfoldTree pmTreeFromPMDocUnfolder rootNode
@@ -273,7 +273,7 @@ pmTextNodeToTreeTextSpan (PM.PMText t pmMarks) = RichText.TextSpan t (map toTree
     toTreeMark PM.Strong = RichText.StrongMark
     toTreeMark PM.Emphasis = RichText.EmphMark
     toTreeMark (PM.LinkMark (PM.Link url title)) = RichText.LinkMark $ RichText.Link Pandoc.nullAttr (url, title)
-    toTreeMark PM.Code = RichText.CodeMark
+    toTreeMark PM.Code = RichText.CodeMark Pandoc.nullAttr
 
 concatAdjacentInlineNodes :: [Tree GroupedInlinesTree.DocNode] -> [Tree GroupedInlinesTree.DocNode]
 concatAdjacentInlineNodes = foldr mergeOrAppendAdjacent []
