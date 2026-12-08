@@ -27,7 +27,7 @@ import Text.Pandoc (Pandoc, PandocError (PandocShouldNeverHappenError, PandocSom
 import Text.Pandoc.Class (runIO, runPure, setResourcePath)
 import qualified Text.Pandoc.Definition as PandocDef
 import Text.Pandoc.Error (renderError)
-import Text.Pandoc.Extensions (Extension (Ext_fenced_code_blocks, Ext_footnotes, Ext_markdown_in_html_blocks, Ext_multiline_tables, Ext_simple_tables, Ext_yaml_metadata_block), disableExtension, enableExtension, pandocExtensions)
+import Text.Pandoc.Extensions (Extension (Ext_auto_identifiers, Ext_fenced_code_blocks, Ext_footnotes, Ext_markdown_in_html_blocks, Ext_multiline_tables, Ext_simple_tables, Ext_yaml_metadata_block), disableExtension, enableExtension, pandocExtensions)
 import Text.Pandoc.Logging (LogMessage (BlockNotRendered, InlineNotRendered))
 import Text.Pandoc.PDF (makePDF)
 import Text.Pandoc.SelfContained (makeSelfContained)
@@ -101,9 +101,18 @@ readFrom format = case format of
     noReader _ _ = throwError . PandocUnknownReaderError . T.toLower . T.pack . show $ format
 
 readDocument :: Format -> T.Text -> IO (Either Error Pandoc)
-readDocument format input = do
-  result <- runIO (readFrom format pandocReaderOptions input)
+readDocument = readDocumentWith pandocReaderOptions
+
+readDocumentWith :: ReaderOptions -> Format -> T.Text -> IO (Either Error Pandoc)
+readDocumentWith opts format input = do
+  result <- runIO (readFrom format opts input)
   pure (first (toReadError format) result)
+
+readerOptionsFor :: Format -> ReaderOptions
+readerOptionsFor outputFormat
+  | outputFormat `elem` [Markdown, ProseMirror, Automerge] = pandocReaderOptions
+  -- Exports keep Pandoc's auto identifiers.
+  | otherwise = pandocReaderOptions {readerExtensions = enableExtension Ext_auto_identifiers (readerExtensions pandocReaderOptions)}
 
 toReadError :: Format -> PandocError -> Error
 toReadError format pandocError
@@ -122,6 +131,7 @@ pandocReaderOptions =
   def
     { readerExtensions =
         disableExtension Ext_markdown_in_html_blocks
+          . disableExtension Ext_auto_identifiers
           . enableExtension Ext_footnotes
           . enableExtension Ext_fenced_code_blocks
           . enableExtension Ext_yaml_metadata_block
@@ -136,6 +146,7 @@ pandocWriterOptions =
         -- Tables are written as pipe tables, which most Markdown tools read, or as grid tables when pipes can't hold them.
         disableExtension Ext_simple_tables
           . disableExtension Ext_multiline_tables
+          . disableExtension Ext_auto_identifiers
           . enableExtension Ext_footnotes
           . enableExtension Ext_fenced_code_blocks
           . enableExtension Ext_yaml_metadata_block
@@ -241,7 +252,7 @@ toUnrepresentableNodesWriteError format nodes = WriteError format message
 
 convert :: Format -> Format -> Maybe FilePath -> String -> IO (Either Error BL.ByteString)
 convert inputFormat outputFormat maybeResourcePath input = do
-  eitherDoc <- readDocument inputFormat (T.pack input)
+  eitherDoc <- readDocumentWith (readerOptionsFor outputFormat) inputFormat (T.pack input)
   either (pure . Left) (writeDocument outputFormat maybeResourcePath) eitherDoc
 
 convertToText :: Format -> Format -> Maybe FilePath -> String -> IO (Either (NonEmpty Error) T.Text)

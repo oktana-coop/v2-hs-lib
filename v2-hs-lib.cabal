@@ -117,6 +117,7 @@ test-suite v2-hs-lib-test
       Conversion.Errors
       Conversion.FrontMatter
       Conversion.Golden
+      Conversion.HeadingIds
       Conversion.MdToPm.Golden
       Conversion.MetaKeyOrder
       Conversion.Normalization.Golden

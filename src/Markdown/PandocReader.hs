@@ -3,17 +3,37 @@
 module Markdown.PandocReader (readMarkdown, readFrontMatter, readFrontMatterKeepingInvalid) where
 
 import Control.Monad.Except (catchError, throwError)
+import qualified Data.Set as Set
 import qualified Data.Text as T
 import Markdown.FrontMatter (frontMatterKeyOutline, pandocWithInvalidFrontMatter, splitFrontMatter, wrapInFrontMatterDelimiters)
 import Metadata.KeyOutline (addKeyOutline)
 import Text.Pandoc (PandocError, PandocMonad, ReaderOptions (readerExtensions))
 import qualified Text.Pandoc as Pandoc
 import Text.Pandoc.Definition (Meta, Pandoc (..), isNullMeta)
-import Text.Pandoc.Extensions (Extension (Ext_yaml_metadata_block), enableExtension)
-import Utils.Pandoc (isYamlMetadataError)
+import Text.Pandoc.Extensions (Extension (Ext_auto_identifiers, Ext_yaml_metadata_block), enableExtension, extensionEnabled)
+import Utils.Pandoc (filterHeadingIds, hasLinksToEmptyFragment, headingIds, isYamlMetadataError)
 
 readMarkdown :: (PandocMonad m) => ReaderOptions -> T.Text -> m Pandoc
-readMarkdown opts input = readMarkdownAddingKeyOutline opts input `catchError` recoverInvalidFrontMatter
+readMarkdown opts input
+  | extensionEnabled Ext_auto_identifiers (readerExtensions opts) = readMarkdownPreservingFrontMatter opts input
+  | otherwise = do
+      docWithoutAutoIds <- readMarkdownPreservingFrontMatter opts input
+      -- Without `Ext_auto_identifiers`, headings hold only the identifiers the author wrote, and Pandoc resolves an implicit
+      -- reference to a heading without one to `#`.
+      if hasLinksToEmptyFragment docWithoutAutoIds
+        then resolveHeadingReferences docWithoutAutoIds
+        else pure docWithoutAutoIds
+  where
+    resolveHeadingReferences :: (PandocMonad m) => Pandoc -> m Pandoc
+    resolveHeadingReferences docWithoutAutoIds = do
+      docWithAutoIds <- readMarkdownPreservingFrontMatter optsWithAutoIdentifiers input
+      let isExplicitId = (`Set.member` headingIds docWithoutAutoIds)
+      pure (filterHeadingIds isExplicitId docWithAutoIds)
+
+    optsWithAutoIdentifiers = opts {readerExtensions = enableExtension Ext_auto_identifiers (readerExtensions opts)}
+
+readMarkdownPreservingFrontMatter :: (PandocMonad m) => ReaderOptions -> T.Text -> m Pandoc
+readMarkdownPreservingFrontMatter opts input = readMarkdownAddingKeyOutline opts input `catchError` recoverInvalidFrontMatter
   where
     recoverInvalidFrontMatter :: (PandocMonad m) => PandocError -> m Pandoc
     recoverInvalidFrontMatter err = case splitFrontMatter input of
@@ -37,7 +57,7 @@ readFrontMatter = readFrontMatterWith readMarkdownAddingKeyOutline
 
 -- The same, keeping YAML Pandoc can't read as its raw text.
 readFrontMatterKeepingInvalid :: (PandocMonad m) => ReaderOptions -> T.Text -> m Meta
-readFrontMatterKeepingInvalid = readFrontMatterWith readMarkdown
+readFrontMatterKeepingInvalid = readFrontMatterWith readMarkdownPreservingFrontMatter
 
 readMarkdownAddingKeyOutline :: (PandocMonad m) => ReaderOptions -> T.Text -> m Pandoc
 readMarkdownAddingKeyOutline opts input = addFrontMatterKeyOutline <$> Pandoc.readMarkdown opts input

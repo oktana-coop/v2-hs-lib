@@ -2,6 +2,7 @@ import Conversion.Embed as ConversionEmbed (tests)
 import Conversion.Errors as ConversionErrors (tests)
 import Conversion.FrontMatter as ConversionFrontMatter (tests)
 import Conversion.Golden as ConversionGolden (tests)
+import Conversion.HeadingIds as ConversionHeadingIds (tests)
 import Conversion.MetaKeyOrder as ConversionMetaKeyOrder (tests)
 import Conversion.ReaderAgreement as ConversionReaderAgreement (tests)
 import Conversion.RoundTrip as ConversionRoundTrip (tests)
@@ -19,7 +20,8 @@ main = do
   conversionErrorsTests <- ConversionErrors.tests
   conversionFrontMatterTests <- ConversionFrontMatter.tests
   conversionReaderAgreementTests <- ConversionReaderAgreement.tests
+  conversionHeadingIdsTests <- ConversionHeadingIds.tests
   diffPatchGoldenTests <- DiffPatchGolden.tests
   diffPatchErrorsTests <- DiffPatchErrors.tests
   queryTests <- QuerySpec.tests
-  defaultMain $ testGroup "Tests" [conversionGoldenTests, conversionRoundTripTests, conversionMetaKeyOrderTests, conversionEmbedTests, conversionErrorsTests, conversionFrontMatterTests, conversionReaderAgreementTests, diffPatchGoldenTests, diffPatchErrorsTests, queryTests]
+  defaultMain $ testGroup "Tests" [conversionGoldenTests, conversionRoundTripTests, conversionMetaKeyOrderTests, conversionEmbedTests, conversionErrorsTests, conversionFrontMatterTests, conversionReaderAgreementTests, conversionHeadingIdsTests, diffPatchGoldenTests, diffPatchErrorsTests, queryTests]
