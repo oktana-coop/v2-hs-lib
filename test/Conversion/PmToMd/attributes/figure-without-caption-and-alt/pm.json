@@ -1,0 +1,35 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "id": "fig-one"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "attributes": [
+                  [
+                    "width",
+                    "50%"
+                  ]
+                ],
+                "classes": [
+                  "wide"
+                ],
+                "src": "figure.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    }
+  ],
+  "type": "doc"
+}

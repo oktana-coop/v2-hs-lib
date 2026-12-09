@@ -1,0 +1,40 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "id": "img-lone"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "lone.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A caption",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    }
+  ],
+  "type": "doc"
+}

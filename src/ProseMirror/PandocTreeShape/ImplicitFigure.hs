@@ -9,7 +9,8 @@
 -- This module's functions reconcile the above models.
 module ProseMirror.PandocTreeShape.ImplicitFigure (stripCaptionEqualToAlt, addCaptionEqualToAlt, unwrapCaptionlessFigure, wrapLoneImageInFigure) where
 
-import Text.Pandoc.Definition as Pandoc (Block (..), Caption (..), Inline (..), nullAttr)
+import qualified Data.Text as T
+import Text.Pandoc.Definition as Pandoc (Block (..), Caption (..), Inline (..))
 import Text.Pandoc.Walk (Walkable, walk)
 
 stripCaptionEqualToAlt :: (Walkable Block t) => t -> t
@@ -44,7 +45,13 @@ unwrapCaptionlessFigure :: (Walkable Block t) => t -> t
 unwrapCaptionlessFigure = walk unwrap
   where
     unwrap :: Block -> Block
-    unwrap (Pandoc.Figure _ (Pandoc.Caption Nothing []) [Pandoc.Plain [img@(Pandoc.Image _ [] _)]]) = Pandoc.Para [img]
+    unwrap (Pandoc.Figure (figureId, _, _) (Pandoc.Caption Nothing []) [Pandoc.Plain [Pandoc.Image (imageId, imageClasses, imageKeyValues) [] target]]) =
+      Pandoc.Para [Pandoc.Image (unwrappedImageId, imageClasses, imageKeyValues) [] target]
+      where
+        -- The figure's identifier moves back to the image, unless the image has its own.
+        unwrappedImageId
+          | T.null imageId = figureId
+          | otherwise = imageId
     unwrap block = block
 
 -- The inverse of unwrapCaptionlessFigure:
@@ -53,5 +60,10 @@ wrapLoneImageInFigure :: (Walkable Block t) => t -> t
 wrapLoneImageInFigure = walk wrap
   where
     wrap :: Block -> Block
-    wrap (Pandoc.Para [img@(Pandoc.Image _ _ _)]) = Pandoc.Figure Pandoc.nullAttr (Pandoc.Caption Nothing []) [Pandoc.Plain [img]]
+    wrap (Pandoc.Para [Pandoc.Image (imageId, imageClasses, imageKeyValues) alt target]) =
+      Pandoc.Figure figureAttr (Pandoc.Caption Nothing []) [Pandoc.Plain [Pandoc.Image wrappedImageAttr alt target]]
+      where
+        -- The image's identifier moves to the figure, where Pandoc keeps a figure's identifier.
+        figureAttr = (imageId, [], [])
+        wrappedImageAttr = (T.empty, imageClasses, imageKeyValues)
     wrap block = block

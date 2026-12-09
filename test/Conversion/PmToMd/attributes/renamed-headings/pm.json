@@ -1,0 +1,33 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "id": "setup",
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Getting started",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "attributes": [],
+        "classes": [],
+        "id": null,
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Installation",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    }
+  ],
+  "type": "doc"
+}

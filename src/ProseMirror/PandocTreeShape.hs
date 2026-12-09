@@ -1,7 +1,6 @@
 -- Pandoc tree shapes reconciled with the ProseMirror model, one module per shape.
 module ProseMirror.PandocTreeShape
-  ( module ProseMirror.PandocTreeShape.HeadingAttrs,
-    module ProseMirror.PandocTreeShape.ImageAlt,
+  ( module ProseMirror.PandocTreeShape.ImageAlt,
     module ProseMirror.PandocTreeShape.ImplicitFigure,
     module ProseMirror.PandocTreeShape.OrderedListAttrs,
     module ProseMirror.PandocTreeShape.ListSpacing,
@@ -13,7 +12,6 @@ module ProseMirror.PandocTreeShape
 where
 
 import Markdown.HtmlComments (dropEmptyHtmlComments, dropInlineHtmlComments)
-import ProseMirror.PandocTreeShape.HeadingAttrs
 import ProseMirror.PandocTreeShape.ImageAlt
 import ProseMirror.PandocTreeShape.ImplicitFigure
 import ProseMirror.PandocTreeShape.OrderedListAttrs
@@ -39,4 +37,4 @@ dropDetailsLostInProseMirror :: Pandoc -> Pandoc
 dropDetailsLostInProseMirror (Pandoc meta blocks) = Pandoc meta (dropDetails blocks)
   where
     dropDetails :: [Block] -> [Block]
-    dropDetails = stringifyImageAlt . plainToPara . stripOrderedListAttrs . stripHeadingAttrs
+    dropDetails = stringifyImageAlt . plainToPara . stripOrderedListAttrs

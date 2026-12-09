@@ -1,0 +1,59 @@
+{
+  "decorations": [
+    {
+      "node": {
+        "attrs": {
+          "id": "setup",
+          "level": 2
+        },
+        "content": [
+          {
+            "text": "Setup",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      "pos": 0,
+      "type": "widget"
+    },
+    {
+      "attrs": {
+        "class": "diff-insert",
+        "nodeName": null,
+        "style": null
+      },
+      "from": 1,
+      "to": 6,
+      "type": "inline"
+    }
+  ],
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "id": "install",
+          "level": 2
+        },
+        "content": [
+          {
+            "text": "Setup",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "Body text.",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  },
+  "metadataDiff": []
+}

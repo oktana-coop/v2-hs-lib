@@ -4,27 +4,29 @@
 module ProseMirror.Model.Node (Node (..), BlockNode (..), Block (..), InlineNode (..), TextNode (..), NodeType (..), HeadingLevel (..), OrderedListStart (..), CodeBlockLanguage (..), RawBlockFormat (..), NoteId (..), Image (..), FrontMatter, nodeType, isRootBlockNode, isAtomNode, isLeafBlockNode, isLeafNode, nodeSize, contentSize, textLength, wrapChildrenToBlock) where
 
 import Data.Aeson (FromJSON (parseJSON), Object, ToJSON (toJSON), Value (..), object, withObject, withScientific, withText, (.:), (.:?), (.=))
-import Data.Aeson.Types (Parser)
+import Data.Aeson.Types (Pair, Parser)
 import Data.Char (ord)
 import Data.List.NonEmpty (NonEmpty)
 import Data.Maybe (catMaybes, fromMaybe)
 import qualified Data.Text as T
 import ProseMirror.Model.Mark (Mark)
+import ProseMirror.Model.PandocAttributes (PandocAttributes, emptyPandocAttributes, pandocAttributesPairs, parsePandocAttributes)
 import ProseMirror.Utils.Json (parseNonEmpty)
 
 type FrontMatter = T.Text
 
-data Image = Image {src :: T.Text, alt :: Maybe T.Text, imageTitle :: Maybe T.Text} deriving (Show, Eq)
+data Image = Image {src :: T.Text, alt :: Maybe T.Text, imageTitle :: Maybe T.Text, imagePandocAttributes :: PandocAttributes} deriving (Show, Eq)
 
 instance FromJSON Image where
   parseJSON = withObject "Image" $ \v -> do
     imgSrc <- v .: "src" >>= parseNonEmpty "src"
     imgAlt <- v .:? "alt"
     imgTitle <- v .:? "title"
-    pure Image {src = imgSrc, alt = imgAlt, imageTitle = imgTitle}
+    pandocAttributes <- parsePandocAttributes v
+    pure Image {src = imgSrc, alt = imgAlt, imageTitle = imgTitle, imagePandocAttributes = pandocAttributes}
 
 instance ToJSON Image where
-  toJSON img = object ["src" .= src img, "alt" .= alt img, "title" .= imageTitle img]
+  toJSON img = object (["src" .= src img, "alt" .= alt img, "title" .= imageTitle img] <> pandocAttributesPairs (imagePandocAttributes img))
 
 data TextNode = PMText {text :: T.Text, marks :: Maybe (NonEmpty Mark)} deriving (Show, Eq)
 
@@ -134,7 +136,7 @@ instance ToJSON NodeType where
     NoteRefType -> String "note_ref"
     NoteContentType -> String "note_content"
 
-data Block = Doc (Maybe FrontMatter) | Paragraph | Heading HeadingLevel | CodeBlock (Maybe CodeBlockLanguage) | RawBlock RawBlockFormat | BlockQuote | BulletList | OrderedList OrderedListStart | ListItem | HorizontalRule | Figure | FigureContent | Caption | NoteContent NoteId deriving (Show, Eq)
+data Block = Doc (Maybe FrontMatter) | Paragraph | Heading HeadingLevel PandocAttributes | CodeBlock (Maybe CodeBlockLanguage) PandocAttributes | RawBlock RawBlockFormat | BlockQuote | BulletList | OrderedList OrderedListStart | ListItem | HorizontalRule | Figure PandocAttributes | FigureContent | Caption | NoteContent NoteId deriving (Show, Eq)
 
 data BlockNode = PMBlock {block :: Block, content :: Maybe [Node]} deriving (Show, Eq)
 
@@ -147,15 +149,15 @@ data Node = BlockNode BlockNode | InlineNode InlineNode deriving (Show, Eq)
 nodeType :: Node -> NodeType
 nodeType (BlockNode (PMBlock (Doc _) _)) = DocType
 nodeType (BlockNode (PMBlock Paragraph _)) = ParagraphType
-nodeType (BlockNode (PMBlock (Heading _) _)) = HeadingType
-nodeType (BlockNode (PMBlock (CodeBlock _) _)) = CodeBlockType
+nodeType (BlockNode (PMBlock (Heading _ _) _)) = HeadingType
+nodeType (BlockNode (PMBlock (CodeBlock _ _) _)) = CodeBlockType
 nodeType (BlockNode (PMBlock (RawBlock _) _)) = RawBlockType
 nodeType (BlockNode (PMBlock BlockQuote _)) = BlockQuoteType
 nodeType (BlockNode (PMBlock BulletList _)) = BulletListType
 nodeType (BlockNode (PMBlock (OrderedList _) _)) = OrderedListType
 nodeType (BlockNode (PMBlock ListItem _)) = ListItemType
 nodeType (BlockNode (PMBlock HorizontalRule _)) = HorizontalRuleType
-nodeType (BlockNode (PMBlock Figure _)) = FigureType
+nodeType (BlockNode (PMBlock (Figure _) _)) = FigureType
 nodeType (BlockNode (PMBlock FigureContent _)) = FigureContentType
 nodeType (BlockNode (PMBlock Caption _)) = CaptionType
 nodeType (BlockNode (PMBlock (NoteContent _) _)) = NoteContentType
@@ -224,15 +226,17 @@ instance FromJSON Node where
         case nAttrs of
           Just attrs -> do
             level <- (attrs .: "level" :: Parser HeadingLevel)
-            pure $ BlockNode $ PMBlock {block = Heading level, content = children}
+            pandocAttributes <- parsePandocAttributes attrs
+            pure $ BlockNode $ PMBlock {block = Heading level pandocAttributes, content = children}
           Nothing -> fail "Could not find heading attrs"
       CodeBlockType -> do
         nAttrs <- (v .:? "attrs" :: Parser (Maybe Object))
         case nAttrs of
           Just attrs -> do
             language <- (attrs .:? "language" :: Parser (Maybe CodeBlockLanguage))
-            pure $ BlockNode $ PMBlock {block = CodeBlock language, content = children}
-          Nothing -> pure $ BlockNode $ PMBlock {block = CodeBlock Nothing, content = children}
+            pandocAttributes <- parsePandocAttributes attrs
+            pure $ BlockNode $ PMBlock {block = CodeBlock language pandocAttributes, content = children}
+          Nothing -> pure $ BlockNode $ PMBlock {block = CodeBlock Nothing emptyPandocAttributes, content = children}
       RawBlockType -> do
         nAttrs <- (v .:? "attrs" :: Parser (Maybe Object))
         case nAttrs of
@@ -253,7 +257,10 @@ instance FromJSON Node where
         case nAttrs of
           Just attrs -> fmap (InlineNode . InlineImage) (parseJSON attrs)
           Nothing -> fail "Could not find image attrs"
-      FigureType -> pure $ BlockNode $ PMBlock {block = Figure, content = children}
+      FigureType -> do
+        nAttrs <- (v .:? "attrs" :: Parser (Maybe Object))
+        pandocAttributes <- maybe (pure emptyPandocAttributes) parsePandocAttributes nAttrs
+        pure $ BlockNode $ PMBlock {block = Figure pandocAttributes, content = children}
       FigureContentType -> pure $ BlockNode $ PMBlock {block = FigureContent, content = children}
       CaptionType -> pure $ BlockNode $ PMBlock {block = Caption, content = children}
       NoteRefType -> do
@@ -277,9 +284,8 @@ instance ToJSON Node where
     Doc Nothing -> object ["type" .= toJSON DocType, "content" .= children]
     Doc frontMatter -> object ["type" .= toJSON DocType, "content" .= children, "attrs" .= object ["frontMatter" .= toJSON frontMatter]]
     Paragraph -> object ["type" .= toJSON ParagraphType, "content" .= children]
-    Heading (HeadingLevel level) -> object ["type" .= toJSON HeadingType, "content" .= children, "attrs" .= object ["level" .= toJSON level]]
-    CodeBlock Nothing -> object ["type" .= toJSON CodeBlockType, "content" .= children]
-    CodeBlock (Just (CodeBlockLanguage language)) -> object ["type" .= toJSON CodeBlockType, "content" .= children, "attrs" .= object ["language" .= toJSON language]]
+    Heading (HeadingLevel level) pandocAttributes -> objectWithAttrs HeadingType (("level" .= toJSON level) : pandocAttributesPairs pandocAttributes)
+    CodeBlock language pandocAttributes -> objectWithAttrs CodeBlockType (codeBlockLanguagePairs language <> pandocAttributesPairs pandocAttributes)
     RawBlock (RawBlockFormat format) -> object ["type" .= toJSON RawBlockType, "content" .= children, "attrs" .= object ["format" .= toJSON format]]
     BlockQuote -> object ["type" .= toJSON BlockQuoteType, "content" .= children]
     BulletList -> object ["type" .= toJSON BulletListType, "content" .= children]
@@ -288,10 +294,17 @@ instance ToJSON Node where
     OrderedList (OrderedListStart start) -> object ["type" .= toJSON OrderedListType, "content" .= children, "attrs" .= object ["order" .= toJSON start]]
     ListItem -> object ["type" .= toJSON ListItemType, "content" .= children]
     HorizontalRule -> object ["type" .= toJSON HorizontalRuleType, "content" .= (Nothing :: Maybe [Node])]
-    Figure -> object ["type" .= toJSON FigureType, "content" .= children]
+    Figure pandocAttributes -> objectWithAttrs FigureType (pandocAttributesPairs pandocAttributes)
     FigureContent -> object ["type" .= toJSON FigureContentType, "content" .= children]
     Caption -> object ["type" .= toJSON CaptionType, "content" .= children]
     NoteContent (NoteId noteId) -> object ["type" .= toJSON NoteContentType, "content" .= children, "attrs" .= object ["noteId" .= toJSON noteId]]
+    where
+      -- A node without attributes is written without `attrs`.
+      objectWithAttrs :: NodeType -> [Pair] -> Value
+      objectWithAttrs nType attrsPairs = object (["type" .= toJSON nType, "content" .= children] <> ["attrs" .= object attrsPairs | not (null attrsPairs)])
+
+      codeBlockLanguagePairs :: Maybe CodeBlockLanguage -> [Pair]
+      codeBlockLanguagePairs = maybe [] (\(CodeBlockLanguage language) -> ["language" .= toJSON language])
 
 instance ToJSON InlineNode where
   toJSON (InlineText textNode) = toJSON textNode

@@ -13,6 +13,10 @@ tests = do
     testGroup
       "Markdown → ProseMirror (Golden)"
       [ goldenCase "apostrophes-and-dashes",
+        testGroup
+          "attributes"
+          [ goldenCase $ "attributes" </> "basic"
+          ],
         goldenCase "blockquote",
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",

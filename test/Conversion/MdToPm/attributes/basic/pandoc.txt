@@ -1,0 +1,51 @@
+[ Header
+    2
+    ( "setup" , [ "intro" ] , [ ( "lang" , "en" ) ] )
+    [ Str "Setup" ]
+, Header 2 ( "install" , [] , [] ) [ Str "Install" ]
+, Para
+    [ Str "Run"
+    , Space
+    , Code ( "" , [ "haskell" ] , [] ) "main"
+    , Space
+    , Str "and"
+    , Space
+    , Str "read"
+    , Space
+    , Link
+        ( "docs" , [ "external" ] , [ ( "rel" , "nofollow" ) ] )
+        [ Str "the" , Space , Str "docs" ]
+        ( "https://example.com" , "" )
+    , Str ","
+    , Space
+    , Str "next"
+    , Space
+    , Str "to"
+    , Space
+    , Image
+        ( "" , [ "small" ] , [ ( "width" , "16" ) ] )
+        [ Str "an" , Space , Str "icon" ]
+        ( "icon.png" , "" )
+    , Str "."
+    ]
+, CodeBlock
+    ( "example"
+    , [ "haskell" , "numberLines" ]
+    , [ ( "startFrom" , "10" ) ]
+    )
+    "main = pure ()"
+, CodeBlock ( "plain" , [] , [] ) "plain text"
+, Figure
+    ( "fig-one" , [] , [] )
+    (Caption
+       Nothing [ Plain [ Str "A" , Space , Str "caption" ] ])
+    [ Plain
+        [ Image
+            ( "" , [ "wide" ] , [ ( "width" , "50%" ) ] )
+            [ Str "A" , Space , Str "caption" ]
+            ( "figure.png" , "" )
+        ]
+    ]
+, Para
+    [ Image ( "img-lone" , [] , [] ) [] ( "lone.png" , "" ) ]
+]

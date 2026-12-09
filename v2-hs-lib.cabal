@@ -47,13 +47,13 @@ library
       ProseMirror.Model
       ProseMirror.Model.Node
       ProseMirror.Model.Mark
+      ProseMirror.Model.PandocAttributes
       ProseMirror.Model.Document
       ProseMirror.Model.Slice
       ProseMirror.Model.Indexing
       ProseMirror.Decoration
       ProseMirror.Error
       ProseMirror.Tree
-      ProseMirror.PandocTreeShape.HeadingAttrs
       ProseMirror.PandocTreeShape.ImageAlt
       ProseMirror.PandocTreeShape.ImplicitFigure
       ProseMirror.PandocTreeShape.OrderedListAttrs

@@ -1,0 +1,3 @@
+## Setup {#install}
+
+Body text.

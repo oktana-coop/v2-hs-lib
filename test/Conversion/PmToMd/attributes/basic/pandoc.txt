@@ -1,0 +1,40 @@
+[ Header
+    2
+    ( "setup" , [ "intro" ] , [ ( "lang" , "en" ) ] )
+    [ Str "Setup" ]
+, Header 2 ( "install" , [] , [] ) [ Str "Install" ]
+, Para
+    [ Str "Run "
+    , Code ( "" , [ "haskell" ] , [] ) "main"
+    , Str " and read "
+    , Link
+        ( "docs" , [ "external" ] , [ ( "rel" , "nofollow" ) ] )
+        [ Str "the docs" ]
+        ( "https://example.com" , "" )
+    , Str ", next to "
+    , Image
+        ( "" , [ "small" ] , [ ( "width" , "16" ) ] )
+        [ Str "an icon" ]
+        ( "icon.png" , "" )
+    , Str "."
+    ]
+, CodeBlock
+    ( "example"
+    , [ "haskell" , "numberLines" ]
+    , [ ( "startFrom" , "10" ) ]
+    )
+    "main = pure ()"
+, CodeBlock ( "plain" , [] , [] ) "plain text"
+, Figure
+    ( "fig-one" , [] , [] )
+    (Caption Nothing [ Plain [ Str "A caption" ] ])
+    [ Plain
+        [ Image
+            ( "" , [ "wide" ] , [ ( "width" , "50%" ) ] )
+            [ Str "A caption" ]
+            ( "figure.png" , "" )
+        ]
+    ]
+, Para
+    [ Image ( "img-lone" , [] , [] ) [] ( "lone.png" , "" ) ]
+]

@@ -12,6 +12,16 @@ tests = do
     testGroup
       "ProseMirror → Markdown (Golden)"
       [ goldenCase "apostrophes-and-dashes",
+        testGroup
+          "attributes"
+          [ goldenCase $ "attributes" </> "basic",
+            -- A heading keeps its identifier when its text changes, and one without an identifier gets none.
+            goldenCase $ "attributes" </> "renamed-headings",
+            -- The identifier moved to the figure lets Pandoc write the figure as `![…](…){…}`, not as HTML.
+            goldenCase $ "attributes" </> "lone-image-given-caption",
+            -- The figure's identifier moves back to the image.
+            goldenCase $ "attributes" </> "figure-without-caption-and-alt"
+          ],
         goldenCase "blockquote",
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",

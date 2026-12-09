@@ -18,13 +18,13 @@ tests = testSpec "Round-Trip Conversion" spec
 spec :: Spec
 spec = do
   describe "Markdown -> ProseMirror -> Markdown" $ do
-    let inputFiles = map buildMdFilePathForCase ["apostrophes-and-dashes", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "html-figures", "images-and-figures", "marks", "lists", "meta/basic", "meta/unsorted-keys", "meta/numeric-keys", "notes", "ordered-list-start", "quotes/basic", "raw-blocks", "raw-markdown-blocks"]
+    let inputFiles = map buildMdFilePathForCase ["apostrophes-and-dashes", "attributes/basic", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "html-figures", "images-and-figures", "marks", "lists", "meta/basic", "meta/unsorted-keys", "meta/numeric-keys", "notes", "ordered-list-start", "quotes/basic", "raw-blocks", "raw-markdown-blocks"]
     -- roundTripTestForInputFile returns a monadic action (Spec is a monad)
     -- mapM_ combines these `Spec` actions into a single `Spec`.
     -- We use mapM_ because we don't care about the returned value, just the effect of these tests.
     mapM_ (roundTripTestForInputFile Markdown ProseMirror id) inputFiles
   describe "ProseMirror -> Markdown -> ProseMirror" $ do
-    let inputFiles = map buildPmFilePathForCase ["apostrophes-and-dashes", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "images-and-figures", "marks", "lists", "meta/basic", "meta/unsorted-keys", "meta/numeric-keys", "notes", "quotes/basic", "raw-blocks", "raw-markdown-blocks"]
+    let inputFiles = map buildPmFilePathForCase ["apostrophes-and-dashes", "attributes/basic", "blockquote", "code-blocks", "headings-and-paragraphs", "horizontal-rule", "images-and-figures", "marks", "lists", "meta/basic", "meta/unsorted-keys", "meta/numeric-keys", "notes", "quotes/basic", "raw-blocks", "raw-markdown-blocks"]
     -- roundTripTestForInputFile returns a monadic action (Spec is a monad)
     -- mapM_ combines these `Spec` actions into a single `Spec`.
     -- We use mapM_ because we don't care about the returned value, just the effect of these tests.

@@ -1,0 +1,7 @@
+[ Para
+    [ Image
+        ( "fig-one" , [ "wide" ] , [ ( "width" , "50%" ) ] )
+        []
+        ( "figure.png" , "" )
+    ]
+]

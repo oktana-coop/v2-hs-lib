@@ -1,0 +1,200 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "attributes": [
+          [
+            "lang",
+            "en"
+          ]
+        ],
+        "classes": [
+          "intro"
+        ],
+        "id": "setup",
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Setup",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "id": "install",
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Install",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Run ",
+          "type": "text"
+        },
+        {
+          "marks": [
+            {
+              "attrs": {
+                "classes": [
+                  "haskell"
+                ]
+              },
+              "type": "code"
+            }
+          ],
+          "text": "main",
+          "type": "text"
+        },
+        {
+          "text": " and read ",
+          "type": "text"
+        },
+        {
+          "marks": [
+            {
+              "attrs": {
+                "attributes": [
+                  [
+                    "rel",
+                    "nofollow"
+                  ]
+                ],
+                "classes": [
+                  "external"
+                ],
+                "href": "https://example.com",
+                "id": "docs",
+                "title": ""
+              },
+              "type": "link"
+            }
+          ],
+          "text": "the docs",
+          "type": "text"
+        },
+        {
+          "text": ", next to ",
+          "type": "text"
+        },
+        {
+          "attrs": {
+            "alt": "an icon",
+            "attributes": [
+              [
+                "width",
+                "16"
+              ]
+            ],
+            "classes": [
+              "small"
+            ],
+            "src": "icon.png",
+            "title": null
+          },
+          "type": "image"
+        },
+        {
+          "text": ".",
+          "type": "text"
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "attrs": {
+        "attributes": [
+          [
+            "startFrom",
+            "10"
+          ]
+        ],
+        "classes": [
+          "numberLines"
+        ],
+        "id": "example",
+        "language": "haskell"
+      },
+      "content": [
+        {
+          "text": "main = pure ()",
+          "type": "text"
+        }
+      ],
+      "type": "code_block"
+    },
+    {
+      "attrs": {
+        "id": "plain"
+      },
+      "content": [
+        {
+          "text": "plain text",
+          "type": "text"
+        }
+      ],
+      "type": "code_block"
+    },
+    {
+      "attrs": {
+        "id": "fig-one"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "A caption",
+                "attributes": [
+                  [
+                    "width",
+                    "50%"
+                  ]
+                ],
+                "classes": [
+                  "wide"
+                ],
+                "src": "figure.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "id": "img-lone"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "lone.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    }
+  ],
+  "type": "doc"
+}

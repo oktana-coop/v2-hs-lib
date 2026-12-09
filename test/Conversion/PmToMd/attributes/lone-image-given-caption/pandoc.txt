@@ -1,0 +1,5 @@
+[ Figure
+    ( "img-lone" , [] , [] )
+    (Caption Nothing [ Para [ Str "A caption" ] ])
+    [ Plain [ Image ( "" , [] , [] ) [] ( "lone.png" , "" ) ] ]
+]

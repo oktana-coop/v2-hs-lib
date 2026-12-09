@@ -13,7 +13,7 @@ import qualified DocTree.LeafTextSpans as LeafTextSpansTree
 import GHC.Base (NonEmpty)
 import ProseMirror.Error (PMConversionError (..))
 import ProseMirror.Model (CodeBlockLanguage)
-import qualified ProseMirror.Model as PM (Block (..), BlockNode (..), CodeBlockLanguage (..), HeadingLevel (..), Image (..), InlineNode (..), Link (..), Mark (..), Node (..), NoteId (..), OrderedListStart (..), PMDoc (..), RawBlockFormat (..), TextNode (..), assertRootNodeIsDoc, wrapChildrenToBlock)
+import qualified ProseMirror.Model as PM (Block (..), BlockNode (..), CodeBlockLanguage (..), HeadingLevel (..), Image (..), InlineNode (..), Link (..), Mark (..), Node (..), NoteId (..), OrderedListStart (..), PMDoc (..), PandocAttributes (..), RawBlockFormat (..), TextNode (..), assertRootNodeIsDoc, wrapChildrenToBlock)
 import qualified Text.Pandoc.Builder as Pandoc
   ( Attr,
     Block (..),
@@ -148,26 +148,35 @@ pmNodeFromInlineSpan (InlineImage image) = PMNode $ PM.InlineNode $ PM.InlineIma
 pmNodeFromInlineSpan (PandocInline _) = UnrepresentableNode
 
 treeImageToPMImage :: RichText.Image -> PM.Image
-treeImageToPMImage (RichText.Image _attr alts (imgUrl, imgTtl)) =
+treeImageToPMImage (RichText.Image attr alts (imgUrl, imgTtl)) =
   PM.Image
     { PM.src = imgUrl,
       PM.alt = textToMaybe (Pandoc.stringify alts),
-      PM.imageTitle = textToMaybe imgTtl
+      PM.imageTitle = textToMaybe imgTtl,
+      PM.imagePandocAttributes = fromPandocAttr attr
     }
   where
     textToMaybe t = if T.null t then Nothing else Just t
 
 pmImageToTreeImage :: PM.Image -> RichText.Image
-pmImageToTreeImage (PM.Image imgSrc imgAlt imgTitle) = RichText.Image Pandoc.nullAttr altInlines (imgSrc, fromMaybe T.empty imgTitle)
+pmImageToTreeImage (PM.Image imgSrc imgAlt imgTitle pandocAttributes) = RichText.Image (toPandocAttr pandocAttributes) altInlines (imgSrc, fromMaybe T.empty imgTitle)
   where
     altInlines = maybe [] (\t -> [Pandoc.Str t]) imgAlt
+
+fromPandocAttr :: Pandoc.Attr -> PM.PandocAttributes
+fromPandocAttr (attrIdentifier, attrClasses, attrKeyValues) = PM.PandocAttributes {PM.identifier = attrIdentifier, PM.classes = attrClasses, PM.keyValues = attrKeyValues}
+
+toPandocAttr :: PM.PandocAttributes -> Pandoc.Attr
+toPandocAttr pandocAttributes = (PM.identifier pandocAttributes, PM.classes pandocAttributes, PM.keyValues pandocAttributes)
 
 -- TODO: Use ProseMirror schema as a parameter
 treeBlockNodeToPMBlockNode :: RichText.BlockNode -> PMTreeNode
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Plain _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Paragraph, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Para _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Paragraph, PM.content = Nothing}
-treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Header level _ _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Heading $ PM.HeadingLevel level, PM.content = Nothing}
-treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.CodeBlock attr _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.CodeBlock $ codeBlockLanguageFromPandocAttr attr, PM.content = Nothing}
+treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Header level attr _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Heading (PM.HeadingLevel level) (fromPandocAttr attr), PM.content = Nothing}
+treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.CodeBlock attr _)) =
+  let (language, pandocAttributes) = fromCodeBlockPandocAttr attr
+   in PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.CodeBlock language pandocAttributes, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.RawBlock (Pandoc.Format format) _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.RawBlock $ PM.RawBlockFormat format, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Table {})) = UnrepresentableNode
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.LineBlock _)) = UnrepresentableNode
@@ -178,16 +187,21 @@ treeBlockNodeToPMBlockNode (RichText.ListItem _) = PMNode $ PM.BlockNode $ PM.PM
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.BlockQuote _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.BlockQuote, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Div _ _)) = WrapperBlockNode
 treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.HorizontalRule)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.HorizontalRule, PM.content = Nothing}
-treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Figure _ _ _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Figure, PM.content = Nothing}
+treeBlockNodeToPMBlockNode (RichText.PandocBlock (Pandoc.Figure attr _ _)) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Figure (fromPandocAttr attr), PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.FigureContent _) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.FigureContent, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.Caption _) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.Caption, PM.content = Nothing}
 treeBlockNodeToPMBlockNode (RichText.NoteContent (NoteId noteId) _) = PMNode $ PM.BlockNode $ PM.PMBlock {PM.block = PM.NoteContent $ PM.NoteId noteId, PM.content = Nothing}
 
-codeBlockLanguageFromPandocAttr :: Pandoc.Attr -> Maybe CodeBlockLanguage
-codeBlockLanguageFromPandocAttr (_, classes, _) = case classes of
-  [] -> Nothing
-  -- Assuming language is the first class in Pandoc class attributes.
-  language : _ -> Just $ PM.CodeBlockLanguage language
+fromCodeBlockPandocAttr :: Pandoc.Attr -> (Maybe CodeBlockLanguage, PM.PandocAttributes)
+fromCodeBlockPandocAttr (attrIdentifier, attrClasses, attrKeyValues) = case attrClasses of
+  [] -> (Nothing, fromPandocAttr (attrIdentifier, [], attrKeyValues))
+  -- The language is Pandoc's first class, so the Pandoc attributes hold the classes after it.
+  language : otherClasses -> (Just (PM.CodeBlockLanguage language), fromPandocAttr (attrIdentifier, otherClasses, attrKeyValues))
+
+toCodeBlockPandocAttr :: Maybe CodeBlockLanguage -> PM.PandocAttributes -> Pandoc.Attr
+toCodeBlockPandocAttr language pandocAttributes = toPandocAttr pandocAttributes {PM.classes = languageClass <> PM.classes pandocAttributes}
+  where
+    languageClass = maybe [] (\(PM.CodeBlockLanguage languageName) -> [languageName]) language
 
 -- TODO: Use ProseMirror schema as a parameter
 treeTextSpanNodeToPMTextNode :: RichText.TextSpan -> PM.TextNode
@@ -196,8 +210,8 @@ treeTextSpanNodeToPMTextNode textSpan = PM.PMText {PM.text = value textSpan, PM.
 treeMarkToPMMark :: RichText.Mark -> PM.Mark
 treeMarkToPMMark RichText.EmphMark = PM.Emphasis
 treeMarkToPMMark RichText.StrongMark = PM.Strong
-treeMarkToPMMark (RichText.LinkMark (RichText.Link _ (linkUrl, linkTitle))) = PM.LinkMark PM.Link {PM.url = linkUrl, PM.linkTitle = linkTitle}
-treeMarkToPMMark (RichText.CodeMark _) = PM.Code
+treeMarkToPMMark (RichText.LinkMark (RichText.Link attr (linkUrl, linkTitle))) = PM.LinkMark PM.Link {PM.url = linkUrl, PM.linkTitle = linkTitle, PM.linkPandocAttributes = fromPandocAttr attr}
+treeMarkToPMMark (RichText.CodeMark attr) = PM.Code (fromPandocAttr attr)
 
 pmTreeFromPMDoc :: PM.PMDoc -> PMTree
 pmTreeFromPMDoc (PM.PMDoc rootNode) = unfoldTree pmTreeFromPMDocUnfolder rootNode
@@ -221,12 +235,10 @@ pmNodeToGroupedInlinesNodeFolder pmTreeNode eitherSubtrees = do
       Right $ Node GroupedInlinesTree.Root [Node GroupedInlinesTree.Metadata [], Node GroupedInlinesTree.Body childTrees]
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.Paragraph) _))) childTrees =
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.Para []) (concatAdjacentInlineNodes childTrees)
-    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.Heading (PM.HeadingLevel level)) _))) childTrees =
-      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.Header level Pandoc.nullAttr []) (concatAdjacentInlineNodes childTrees)
-    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.CodeBlock Nothing) _))) childTrees =
-      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.CodeBlock Pandoc.nullAttr T.empty) (concatAdjacentInlineNodes childTrees)
-    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.CodeBlock (Just (PM.CodeBlockLanguage language))) _))) childTrees =
-      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.CodeBlock ("", [language], []) T.empty) (concatAdjacentInlineNodes childTrees)
+    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.Heading (PM.HeadingLevel level) pandocAttributes) _))) childTrees =
+      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.Header level (toPandocAttr pandocAttributes) []) (concatAdjacentInlineNodes childTrees)
+    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.CodeBlock language pandocAttributes) _))) childTrees =
+      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.CodeBlock (toCodeBlockPandocAttr language pandocAttributes) T.empty) (concatAdjacentInlineNodes childTrees)
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.RawBlock (PM.RawBlockFormat format)) _))) childTrees =
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.RawBlock (Pandoc.Format format) T.empty) (concatAdjacentInlineNodes childTrees)
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.BulletList) _))) childTrees =
@@ -241,8 +253,8 @@ pmNodeToGroupedInlinesNodeFolder pmTreeNode eitherSubtrees = do
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.HorizontalRule) []
     pmNodeToGroupedInlinesNode (PMNode (PM.InlineNode (PM.InlineImage img))) _ =
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.InlineNode $ GroupedInlinesTree.InlineContent [RichText.InlineImage $ pmImageToTreeImage img]) []
-    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock PM.Figure _))) childTrees =
-      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.Figure Pandoc.nullAttr Pandoc.emptyCaption []) childTrees
+    pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock (PM.Figure pandocAttributes) _))) childTrees =
+      Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.PandocBlock $ Pandoc.Figure (toPandocAttr pandocAttributes) Pandoc.emptyCaption []) childTrees
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock PM.FigureContent _))) childTrees =
       Right $ Node (GroupedInlinesTree.RichTextNode $ GroupedInlinesTree.BlockNode $ RichText.FigureContent []) childTrees
     pmNodeToGroupedInlinesNode (PMNode (PM.BlockNode (PM.PMBlock PM.Caption _))) childTrees =
@@ -272,8 +284,8 @@ pmTextNodeToTreeTextSpan (PM.PMText t pmMarks) = RichText.TextSpan t (map toTree
     toTreeMark :: PM.Mark -> RichText.Mark
     toTreeMark PM.Strong = RichText.StrongMark
     toTreeMark PM.Emphasis = RichText.EmphMark
-    toTreeMark (PM.LinkMark (PM.Link url title)) = RichText.LinkMark $ RichText.Link Pandoc.nullAttr (url, title)
-    toTreeMark PM.Code = RichText.CodeMark Pandoc.nullAttr
+    toTreeMark (PM.LinkMark (PM.Link url title pandocAttributes)) = RichText.LinkMark $ RichText.Link (toPandocAttr pandocAttributes) (url, title)
+    toTreeMark (PM.Code pandocAttributes) = RichText.CodeMark (toPandocAttr pandocAttributes)
 
 concatAdjacentInlineNodes :: [Tree GroupedInlinesTree.DocNode] -> [Tree GroupedInlinesTree.DocNode]
 concatAdjacentInlineNodes = foldr mergeOrAppendAdjacent []

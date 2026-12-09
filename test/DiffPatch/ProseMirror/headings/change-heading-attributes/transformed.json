@@ -1,0 +1,53 @@
+{
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "id": "install",
+          "level": 2
+        },
+        "content": [
+          {
+            "text": "Setup",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "Body text.",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      }
+    ],
+    "type": "doc"
+  },
+  "steps": [
+    {
+      "from": 0,
+      "slice": {
+        "content": [
+          {
+            "attrs": {
+              "id": "install",
+              "level": 2
+            },
+            "content": [
+              {
+                "text": "Setup",
+                "type": "text"
+              }
+            ],
+            "type": "heading"
+          }
+        ]
+      },
+      "stepType": "replace",
+      "to": 7
+    }
+  ]
+}

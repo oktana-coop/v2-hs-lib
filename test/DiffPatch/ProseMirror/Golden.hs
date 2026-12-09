@@ -29,7 +29,9 @@ tests = do
           ],
         testGroup
           "headings"
-          [ goldenCase $ "headings" </> "change-heading-level"
+          [ goldenCase $ "headings" </> "change-heading-level",
+            goldenCase $ "headings" </> "rename-heading-without-explicit-id",
+            goldenCase $ "headings" </> "change-heading-attributes"
           ],
         testGroup
           "horizontal-rule"
