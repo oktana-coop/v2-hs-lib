@@ -1,0 +1,14 @@
+[ Figure
+    ( "" , [] , [] )
+    (Caption Nothing [ Para [] ])
+    [ Plain [ Image ( "" , [] , [] ) [] ( "no-alt.png" , "" ) ]
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption Nothing [ Para [] ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] ) [ Str "The alt text" ] ( "alt.png" , "" )
+        ]
+    ]
+]

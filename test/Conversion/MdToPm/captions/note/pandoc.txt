@@ -1,0 +1,48 @@
+[ Header
+    1
+    ( "a-note-in-a-caption" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "note"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "caption"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Plain
+           [ Str "A"
+           , Space
+           , Str "caption"
+           , Space
+           , Str "with"
+           , Space
+           , Str "a"
+           , Space
+           , Str "note."
+           , Note [ Para [ Str "The" , Space , Str "note." ] ]
+           ]
+       ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "A"
+            , Space
+            , Str "caption"
+            , Space
+            , Str "with"
+            , Space
+            , Str "a"
+            , Space
+            , Str "note."
+            , Note [ Para [ Str "The" , Space , Str "note." ] ]
+            ]
+            ( "note.png" , "" )
+        ]
+    ]
+]

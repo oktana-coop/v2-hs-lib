@@ -1,0 +1,82 @@
+[ Header 1 ( "captions" , [] , [] ) [ Str "Captions" ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Plain
+           [ Str "A"
+           , Space
+           , Emph [ Str "formatted" ]
+           , Space
+           , Str "caption"
+           , Space
+           , Str "with"
+           , Space
+           , Str "a"
+           , Space
+           , Link
+               ( "" , [] , [] )
+               [ Str "link" ]
+               ( "https://example.com" , "" )
+           ]
+       ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "A"
+            , Space
+            , Emph [ Str "formatted" ]
+            , Space
+            , Str "caption"
+            , Space
+            , Str "with"
+            , Space
+            , Str "a"
+            , Space
+            , Link
+                ( "" , [] , [] )
+                [ Str "link" ]
+                ( "https://example.com" , "" )
+            ]
+            ( "formatted.png" , "A title" )
+        ]
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Plain
+           [ Str "A"
+           , Space
+           , Str "caption"
+           , Space
+           , Str "with"
+           , Space
+           , Str "its"
+           , Space
+           , Str "own"
+           , Space
+           , Str "alt"
+           ]
+       ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "The" , Space , Str "alt" , Space , Str "text" ]
+            ( "own-alt.png" , "" )
+        ]
+    ]
+, Para
+    [ Image
+        ( "alt-only"
+        , [ "wide" ]
+        , [ ( "alt" , "An alt without a caption" ) ]
+        )
+        []
+        ( "alt-only.png" , "" )
+    ]
+, Para
+    [ Image
+        ( "" , [] , [ ( "alt" , "" ) ] ) [] ( "empty-alt.png" , "" )
+    ]
+]

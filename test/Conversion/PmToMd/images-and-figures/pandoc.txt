@@ -10,12 +10,10 @@
 , Para [ Image ( "" , [] , [] ) [] ( "no-alt.png" , "" ) ]
 , Figure
     ( "" , [] , [] )
-    (Caption Nothing [ Plain [ Str "A figure caption" ] ])
+    (Caption Nothing [ Para [ Str "A figure caption" ] ])
     [ Plain
         [ Image
-            ( "" , [] , [] )
-            [ Str "A figure caption" ]
-            ( "figure.png" , "Figure title" )
+            ( "" , [] , [] ) [] ( "figure.png" , "Figure title" )
         ]
     ]
 ]

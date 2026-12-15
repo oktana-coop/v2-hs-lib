@@ -10,7 +10,7 @@ import Markdown.PandocReader (readFrontMatterKeepingInvalid)
 import ProseMirror.Metadata (docFrontMatter)
 import ProseMirror.Model (PMDoc, parseProseMirrorText)
 import ProseMirror.PandocTreeShape.FigureContent.GroupedInlines (wrapFigureContentInlinesToPlain)
-import ProseMirror.PandocTreeShape.ImplicitFigure (addCaptionEqualToAlt, unwrapCaptionlessFigure)
+import ProseMirror.PandocTreeShape.ImplicitFigure (unwrapCaptionlessFigure)
 import ProseMirror.Tree (pmTreeFromPMDoc, pmTreeToGroupedInlinesTree)
 import Text.Pandoc (PandocError (PandocParseError), ReaderOptions)
 import Text.Pandoc.Builder as Pandoc (Pandoc (..), nullMeta)
@@ -32,7 +32,7 @@ readProseMirror opts =
       pure (Pandoc meta blocks)
 
     postprocessPandoc :: Pandoc -> Pandoc
-    postprocessPandoc = unwrapCaptionlessFigure . addCaptionEqualToAlt
+    postprocessPandoc = unwrapCaptionlessFigure
 
     treeToPandoc :: (PandocMonad m) => Tree GroupedInlinesTree.DocNode -> m Pandoc
     treeToPandoc = either (throwError . toPandocError) pure . GroupedInlinesTree.toPandoc

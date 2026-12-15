@@ -2,14 +2,10 @@
   "decorations": [
     {
       "node": {
-        "attrs": {
-          "alt": "Old caption",
-          "src": "figure.png",
-          "title": "Figure title"
-        },
-        "type": "image"
+        "text": "Old",
+        "type": "text"
       },
-      "pos": 26,
+      "pos": 30,
       "type": "widget"
     },
     {
@@ -18,9 +14,9 @@
         "nodeName": null,
         "style": null
       },
-      "from": 26,
-      "to": 27,
-      "type": "node"
+      "from": 30,
+      "to": 33,
+      "type": "inline"
     }
   ],
   "doc": {
@@ -52,7 +48,7 @@
             "content": [
               {
                 "attrs": {
-                  "alt": "New caption",
+                  "alt": null,
                   "src": "figure.png",
                   "title": "Figure title"
                 },
@@ -60,6 +56,24 @@
               }
             ],
             "type": "figure_content"
+          },
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "New",
+                    "type": "text"
+                  },
+                  {
+                    "text": " caption",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "caption"
           }
         ],
         "type": "figure"

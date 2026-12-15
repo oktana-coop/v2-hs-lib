@@ -1,0 +1,50 @@
+{
+  "content": [
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "The same text",
+                "src": "figure.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "The ",
+                  "type": "text"
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "em"
+                    }
+                  ],
+                  "text": "same",
+                  "type": "text"
+                },
+                {
+                  "text": " text",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    }
+  ],
+  "type": "doc"
+}

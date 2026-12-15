@@ -1,0 +1,155 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "Captions",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "formatted.png",
+                "title": "A title"
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A ",
+                  "type": "text"
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "em"
+                    }
+                  ],
+                  "text": "formatted",
+                  "type": "text"
+                },
+                {
+                  "text": " caption with a ",
+                  "type": "text"
+                },
+                {
+                  "marks": [
+                    {
+                      "attrs": {
+                        "href": "https://example.com",
+                        "title": ""
+                      },
+                      "type": "link"
+                    }
+                  ],
+                  "text": "link",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "The alt text",
+                "src": "own-alt.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A caption with its own alt",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "id": "alt-only"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "An alt without a caption",
+                "classes": [
+                  "wide"
+                ],
+                "src": "alt-only.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "attributes": [
+                  [
+                    "alt",
+                    ""
+                  ]
+                ],
+                "src": "empty-alt.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    }
+  ],
+  "type": "doc"
+}

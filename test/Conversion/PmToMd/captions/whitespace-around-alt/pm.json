@@ -1,0 +1,73 @@
+{
+  "content": [
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": " The alt text ",
+                "src": "no-caption.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": " The alt text",
+                "src": "caption.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A caption",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "  ",
+                "src": "only-whitespace.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    }
+  ],
+  "type": "doc"
+}

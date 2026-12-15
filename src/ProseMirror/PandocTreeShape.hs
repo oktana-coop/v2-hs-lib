@@ -28,7 +28,7 @@ import Text.Pandoc.Definition (Block, Pandoc (..))
 -- TODO: Read simple HTML figures and lone `<img>`s in Markdown as Pandoc figures, so the editor shows them as figures.
 reconcileWithProseMirrorModel :: (PandocMonad m) => WriterOptions -> Pandoc -> m Pandoc
 reconcileWithProseMirrorModel opts =
-  fmap (dropInlineHtmlComments . dropEmptyHtmlComments . stripCaptionEqualToAlt . wrapLoneImageInFigure)
+  fmap (dropInlineHtmlComments . dropEmptyHtmlComments . dropAltEqualToCaption . wrapLoneImageInFigure)
     . renderUnsupportedBlocksAsMarkdown opts
 
 -- Only the body loses these details, as ProseMirror nodes. ProseMirror's doc holds the metadata as front matter

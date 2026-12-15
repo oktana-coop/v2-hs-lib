@@ -1,0 +1,23 @@
+[ Figure
+    ( "" , [] , [] )
+    (Caption Nothing [])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "The alt text" ]
+            ( "no-caption.png" , "" )
+        ]
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption Nothing [ Para [ Str "A caption" ] ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "The alt text" ]
+            ( "caption.png" , "" )
+        ]
+    ]
+, Para
+    [ Image ( "" , [] , [] ) [] ( "only-whitespace.png" , "" ) ]
+]

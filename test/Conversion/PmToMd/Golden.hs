@@ -23,6 +23,15 @@ tests = do
             goldenCase $ "attributes" </> "figure-without-caption-and-alt"
           ],
         goldenCase "blockquote",
+        testGroup
+          "captions"
+          [ goldenCase $ "captions" </> "basic",
+            -- A caption without text isn't written.
+            goldenCase $ "captions" </> "empty",
+            goldenCase $ "captions" </> "equal-to-alt",
+            -- The alt is trimmed because, with a leading space, Pandoc writes `![](a.png){alt=" x"}` and reads it back as an image followed by the text `{alt=" x"}`.
+            goldenCase $ "captions" </> "whitespace-around-alt"
+          ],
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",
         goldenCase "horizontal-rule",

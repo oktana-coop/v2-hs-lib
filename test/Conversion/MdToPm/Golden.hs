@@ -18,6 +18,11 @@ tests = do
           [ goldenCase $ "attributes" </> "basic"
           ],
         goldenCase "blockquote",
+        testGroup
+          "captions"
+          [ goldenCase $ "captions" </> "basic",
+            goldenCase $ "captions" </> "note"
+          ],
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",
         goldenCase "horizontal-rule",

@@ -27,11 +27,11 @@
 , CodeBlock ( "plain" , [] , [] ) "plain text"
 , Figure
     ( "fig-one" , [] , [] )
-    (Caption Nothing [ Plain [ Str "A caption" ] ])
+    (Caption Nothing [ Para [ Str "A caption" ] ])
     [ Plain
         [ Image
             ( "" , [ "wide" ] , [ ( "width" , "50%" ) ] )
-            [ Str "A caption" ]
+            []
             ( "figure.png" , "" )
         ]
     ]

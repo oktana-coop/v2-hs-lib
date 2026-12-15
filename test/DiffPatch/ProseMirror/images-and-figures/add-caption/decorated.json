@@ -1,0 +1,73 @@
+{
+  "decorations": [
+    {
+      "attrs": {
+        "class": "diff-insert",
+        "nodeName": null,
+        "style": null
+      },
+      "from": 30,
+      "to": 39,
+      "type": "inline"
+    }
+  ],
+  "doc": {
+    "content": [
+      {
+        "attrs": {
+          "level": 1
+        },
+        "content": [
+          {
+            "text": "Document",
+            "type": "text"
+          }
+        ],
+        "type": "heading"
+      },
+      {
+        "content": [
+          {
+            "text": "A paragraph.",
+            "type": "text"
+          }
+        ],
+        "type": "paragraph"
+      },
+      {
+        "content": [
+          {
+            "content": [
+              {
+                "attrs": {
+                  "alt": null,
+                  "src": "figure.png",
+                  "title": null
+                },
+                "type": "image"
+              }
+            ],
+            "type": "figure_content"
+          },
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "A caption",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "caption"
+          }
+        ],
+        "type": "figure"
+      }
+    ],
+    "type": "doc"
+  },
+  "metadataDiff": []
+}

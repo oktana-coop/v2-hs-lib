@@ -28,7 +28,7 @@
             "content": [
               {
                 "attrs": {
-                  "alt": "New caption",
+                  "alt": null,
                   "src": "figure.png",
                   "title": "Figure title"
                 },
@@ -36,6 +36,20 @@
               }
             ],
             "type": "figure_content"
+          },
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "New caption",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "caption"
           }
         ],
         "type": "figure"
@@ -45,21 +59,17 @@
   },
   "steps": [
     {
-      "from": 26,
+      "from": 30,
       "slice": {
         "content": [
           {
-            "attrs": {
-              "alt": "New caption",
-              "src": "figure.png",
-              "title": "Figure title"
-            },
-            "type": "image"
+            "text": "New",
+            "type": "text"
           }
         ]
       },
       "stepType": "replace",
-      "to": 27
+      "to": 33
     }
   ]
 }

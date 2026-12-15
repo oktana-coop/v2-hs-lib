@@ -28,7 +28,7 @@
             "content": [
               {
                 "attrs": {
-                  "alt": "A figure caption",
+                  "alt": null,
                   "src": "figure.png",
                   "title": "Figure title"
                 },
@@ -36,6 +36,20 @@
               }
             ],
             "type": "figure_content"
+          },
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "A figure caption",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "caption"
           }
         ],
         "type": "figure"
@@ -63,7 +77,7 @@
                 "content": [
                   {
                     "attrs": {
-                      "alt": "A figure caption",
+                      "alt": null,
                       "src": "figure.png",
                       "title": "Figure title"
                     },
@@ -71,6 +85,20 @@
                   }
                 ],
                 "type": "figure_content"
+              },
+              {
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "A figure caption",
+                        "type": "text"
+                      }
+                    ],
+                    "type": "paragraph"
+                  }
+                ],
+                "type": "caption"
               }
             ],
             "type": "figure"

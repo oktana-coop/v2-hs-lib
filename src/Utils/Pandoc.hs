@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
-module Utils.Pandoc (isYamlMetadataError, withLog, hasLinksToEmptyFragment, headingIds, filterHeadingIds) where
+module Utils.Pandoc (isYamlMetadataError, withLog, hasLinksToEmptyFragment, headingIds, filterHeadingIds, equalWhenStringified) where
 
 import Data.Maybe (maybeToList)
 import Data.Monoid (Any (..))
@@ -10,6 +10,7 @@ import Text.Pandoc (PandocError (PandocParseError))
 import Text.Pandoc.Class (PandocMonad, getLog)
 import Text.Pandoc.Definition (Block (Header), Inline (Image, Link), Pandoc)
 import Text.Pandoc.Logging (LogMessage)
+import Text.Pandoc.Shared (stringify)
 import Text.Pandoc.Walk (query, walk)
 
 -- Pandoc says only in its error's text that a YAML metadata block isn't valid, wherever the block is in the
@@ -43,3 +44,6 @@ filterHeadingIds shouldKeep = walk filterHeadingId
     filterHeadingId (Header level (identifier, classes, keyValues) inlines)
       | not (shouldKeep identifier) = Header level ("", classes, keyValues) inlines
     filterHeadingId block = block
+
+equalWhenStringified :: [Inline] -> [Inline] -> Bool
+equalWhenStringified a b = stringify a == stringify b

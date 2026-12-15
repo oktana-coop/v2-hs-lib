@@ -1,0 +1,13 @@
+[ Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Para [ Str "The " , Emph [ Str "same" ] , Str " text" ] ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "The same text" ]
+            ( "figure.png" , "" )
+        ]
+    ]
+]

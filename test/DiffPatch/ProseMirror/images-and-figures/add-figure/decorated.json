@@ -9,6 +9,16 @@
       "from": 33,
       "to": 34,
       "type": "node"
+    },
+    {
+      "attrs": {
+        "class": "diff-insert",
+        "nodeName": null,
+        "style": null
+      },
+      "from": 37,
+      "to": 53,
+      "type": "inline"
     }
   ],
   "doc": {
@@ -40,7 +50,7 @@
             "content": [
               {
                 "attrs": {
-                  "alt": "A figure caption",
+                  "alt": null,
                   "src": "figure.png",
                   "title": "Figure title"
                 },
@@ -48,6 +58,20 @@
               }
             ],
             "type": "figure_content"
+          },
+          {
+            "content": [
+              {
+                "content": [
+                  {
+                    "text": "A figure caption",
+                    "type": "text"
+                  }
+                ],
+                "type": "paragraph"
+              }
+            ],
+            "type": "caption"
           }
         ],
         "type": "figure"

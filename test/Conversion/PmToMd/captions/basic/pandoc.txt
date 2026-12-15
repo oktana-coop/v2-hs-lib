@@ -1,0 +1,45 @@
+[ Header 1 ( "" , [] , [] ) [ Str "Captions" ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Para
+           [ Str "A "
+           , Emph [ Str "formatted" ]
+           , Str " caption with a "
+           , Link
+               ( "" , [] , [] )
+               [ Str "link" ]
+               ( "https://example.com" , "" )
+           ]
+       ])
+    [ Plain
+        [ Image ( "" , [] , [] ) [] ( "formatted.png" , "A title" )
+        ]
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing [ Para [ Str "A caption with its own alt" ] ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "The alt text" ]
+            ( "own-alt.png" , "" )
+        ]
+    ]
+, Figure
+    ( "alt-only" , [] , [] )
+    (Caption Nothing [])
+    [ Plain
+        [ Image
+            ( "" , [ "wide" ] , [] )
+            [ Str "An alt without a caption" ]
+            ( "alt-only.png" , "" )
+        ]
+    ]
+, Para
+    [ Image
+        ( "" , [] , [ ( "alt" , "" ) ] ) [] ( "empty-alt.png" , "" )
+    ]
+]

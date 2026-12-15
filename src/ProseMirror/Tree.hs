@@ -161,7 +161,9 @@ treeImageToPMImage (RichText.Image attr alts (imgUrl, imgTtl)) =
 pmImageToTreeImage :: PM.Image -> RichText.Image
 pmImageToTreeImage (PM.Image imgSrc imgAlt imgTitle pandocAttributes) = RichText.Image (toPandocAttr pandocAttributes) altInlines (imgSrc, fromMaybe T.empty imgTitle)
   where
-    altInlines = maybe [] (\t -> [Pandoc.Str t]) imgAlt
+    altInlines = [Pandoc.Str trimmedAlt | not (T.null trimmedAlt)]
+    -- The alt is trimmed because, with a leading space, Pandoc writes `![](a.png){alt=" x"}` and reads it back as an image followed by the text `{alt=" x"}`.
+    trimmedAlt = maybe T.empty T.strip imgAlt
 
 fromPandocAttr :: Pandoc.Attr -> PM.PandocAttributes
 fromPandocAttr (attrIdentifier, attrClasses, attrKeyValues) = PM.PandocAttributes {PM.identifier = attrIdentifier, PM.classes = attrClasses, PM.keyValues = attrKeyValues}

@@ -153,7 +153,7 @@
           "content": [
             {
               "attrs": {
-                "alt": "A caption",
+                "alt": null,
                 "attributes": [
                   [
                     "width",
@@ -170,6 +170,20 @@
             }
           ],
           "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A caption",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
         }
       ],
       "type": "figure"

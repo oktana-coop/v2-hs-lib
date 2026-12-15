@@ -1,0 +1,72 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "A note in a caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "note.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A caption with a note.",
+                  "type": "text"
+                },
+                {
+                  "attrs": {
+                    "noteId": "1"
+                  },
+                  "type": "note_ref"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "noteId": "1"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "text": "The note.",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "type": "note_content"
+    }
+  ],
+  "type": "doc"
+}
