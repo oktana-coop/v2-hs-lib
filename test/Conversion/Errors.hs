@@ -61,11 +61,6 @@ spec = do
       result <- convertToText Markdown Html Nothing "---\ntitle: A title[^1]\n---\n\nText.\n\n[^1]: A note.\n"
       result `shouldSatisfy` isRight
 
-    -- Pandoc reads it as a paragraph holding a raw inline.
-    it "fails with an unrepresentable content error for a lone HTML image" $
-      (convertToText Markdown ProseMirror Nothing "Text.\n\n<img src=\"a.png\" alt=\"A\" />\n" >>= errorsOf)
-        `shouldReturn` [UnrepresentableContentError (fromList [RawInlineContent])]
-
     it "doesn't fail for an HTML comment within a paragraph" $ do
       result <- convertToText Markdown ProseMirror Nothing "Text <!-- note --> more\n"
       result `shouldSatisfy` isRight

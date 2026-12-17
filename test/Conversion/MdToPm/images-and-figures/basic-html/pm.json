@@ -1,0 +1,586 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "Images and figures written in HTML",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with a caption and an alt",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "alt",
+                "src": "x.jpg",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A caption.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with an alt equal to the caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "same.jpg",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "Same text",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with an alt and no caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "A logo",
+                "src": "logo.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with neither a caption nor an alt",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "plain.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with a formatted caption in a paragraph",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "formatted.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A ",
+                  "type": "text"
+                },
+                {
+                  "marks": [
+                    {
+                      "type": "em"
+                    }
+                  ],
+                  "text": "formatted",
+                  "type": "text"
+                },
+                {
+                  "text": " caption with a ",
+                  "type": "text"
+                },
+                {
+                  "marks": [
+                    {
+                      "attrs": {
+                        "href": "https://example.com",
+                        "title": ""
+                      },
+                      "type": "link"
+                    }
+                  ],
+                  "text": "link",
+                  "type": "text"
+                },
+                {
+                  "text": " & an entity.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with its caption above the image",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "above.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "Above the image.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure in a list item",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "An item",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "attrs": {
+                        "alt": null,
+                        "src": "item.png",
+                        "title": null
+                      },
+                      "type": "image"
+                    }
+                  ],
+                  "type": "figure_content"
+                },
+                {
+                  "content": [
+                    {
+                      "content": [
+                        {
+                          "text": "In a list item.",
+                          "type": "text"
+                        }
+                      ],
+                      "type": "paragraph"
+                    }
+                  ],
+                  "type": "caption"
+                }
+              ],
+              "type": "figure"
+            }
+          ],
+          "type": "list_item"
+        }
+      ],
+      "type": "bullet_list"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image alone on its line",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "An image alone",
+                "src": "alone.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image alone on its line, without an alt",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "src": "alone-without-alt.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Images inside a paragraph",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Text with an ",
+          "type": "text"
+        },
+        {
+          "attrs": {
+            "alt": "icon",
+            "src": "icon.png",
+            "title": null
+          },
+          "type": "image"
+        },
+        {
+          "text": " inside it, and ",
+          "type": "text"
+        },
+        {
+          "attrs": {
+            "alt": null,
+            "src": "second.png",
+            "title": null
+          },
+          "type": "image"
+        },
+        {
+          "text": " another.",
+          "type": "text"
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Images in list items",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "attrs": {
+                    "alt": null,
+                    "attributes": [
+                      [
+                        "alt",
+                        "Alone in an item"
+                      ]
+                    ],
+                    "src": "tight.png",
+                    "title": null
+                  },
+                  "type": "image"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "list_item"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "Text and an ",
+                  "type": "text"
+                },
+                {
+                  "attrs": {
+                    "alt": "inline image",
+                    "src": "inline.png",
+                    "title": null
+                  },
+                  "type": "image"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "list_item"
+        }
+      ],
+      "type": "bullet_list"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "An item",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            },
+            {
+              "content": [
+                {
+                  "content": [
+                    {
+                      "attrs": {
+                        "alt": "Alone in its paragraph",
+                        "src": "loose.png",
+                        "title": null
+                      },
+                      "type": "image"
+                    }
+                  ],
+                  "type": "figure_content"
+                }
+              ],
+              "type": "figure"
+            }
+          ],
+          "type": "list_item"
+        }
+      ],
+      "type": "ordered_list"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image in a block quote",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "attrs": {
+                    "alt": "Quoted",
+                    "src": "quoted.png",
+                    "title": null
+                  },
+                  "type": "image"
+                }
+              ],
+              "type": "figure_content"
+            }
+          ],
+          "type": "figure"
+        }
+      ],
+      "type": "blockquote"
+    }
+  ],
+  "type": "doc"
+}

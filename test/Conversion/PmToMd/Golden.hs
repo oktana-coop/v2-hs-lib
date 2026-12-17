@@ -35,7 +35,10 @@ tests = do
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",
         goldenCase "horizontal-rule",
-        goldenCase "images-and-figures",
+        testGroup
+          "images-and-figures"
+          [ goldenCase $ "images-and-figures" </> "basic"
+          ],
         goldenCase "marks",
         goldenCase "lists",
         testGroup

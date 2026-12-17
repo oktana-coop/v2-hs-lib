@@ -15,13 +15,14 @@ import Error (Error (..))
 import Format (Format (..))
 import Markdown.FrontMatter (invalidFrontMatter)
 import Markdown.HtmlComments (dropEmptyHtmlComments)
+import Markdown.HtmlImages (readHtmlFiguresAndImages)
 import Markdown.PandocReader (readFrontMatter, readMarkdown)
 import Markdown.PandocWriter (writeNormalizedMarkdown)
 import Metadata.KeyOutline (stripTempMetaOutlineKey)
 import PandocReader as AutomergePandoc.PandocReader (readAutomerge)
 import PandocWriter as AutomergePandoc.PandocWriter (writeAutomerge)
 import ProseMirror.PandocReader (readProseMirror)
-import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableMetadataContent, maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent, renderUnsupportedBlocksAsMarkdown)
+import ProseMirror.PandocTreeShape (UnrepresentableContent, findUnrepresentableMetadataContent, isSupportedFigure, maybeUnrepresentableBlockContent, maybeUnrepresentableInlineContent, renderUnsupportedBlocksAsMarkdown)
 import ProseMirror.PandocWriter (writeProseMirror)
 import Text.Pandoc (Pandoc, PandocError (PandocShouldNeverHappenError, PandocSomeError, PandocUnknownReaderError), PandocIO, PandocMonad, ReaderOptions, WrapOption (WrapPreserve), WriterOptions (writerWrapText), def, readHtml, readJSON, readNative, readerExtensions, writerExtensions, writerTemplate)
 import Text.Pandoc.Class (runIO, runPure, setResourcePath)
@@ -88,7 +89,7 @@ writePdf opts doc = do
 readFrom :: Format -> ReaderOptions -> T.Text -> PandocIO Pandoc
 readFrom format = case format of
   Pandoc -> readNative
-  Markdown -> readMarkdown
+  Markdown -> readMarkdownDocument
   Html -> readHtml
   Json -> readJSON
   Automerge -> readAutomerge
@@ -97,6 +98,9 @@ readFrom format = case format of
   Pdf -> noReader
   Docx -> noReader
   where
+    readMarkdownDocument :: ReaderOptions -> T.Text -> PandocIO Pandoc
+    readMarkdownDocument opts = fmap (readHtmlFiguresAndImages (not . isSupportedFigure) opts) . readMarkdown opts
+
     noReader :: ReaderOptions -> T.Text -> PandocIO Pandoc
     noReader _ _ = throwError . PandocUnknownReaderError . T.toLower . T.pack . show $ format
 

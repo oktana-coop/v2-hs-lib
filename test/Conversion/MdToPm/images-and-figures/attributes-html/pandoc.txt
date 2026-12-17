@@ -1,0 +1,304 @@
+[ Header
+    1
+    ( "attributes-of-images-and-figures-written-in-html"
+    , []
+    , []
+    )
+    [ Str "Attributes"
+    , Space
+    , Str "of"
+    , Space
+    , Str "images"
+    , Space
+    , Str "and"
+    , Space
+    , Str "figures"
+    , Space
+    , Str "written"
+    , Space
+    , Str "in"
+    , Space
+    , Str "HTML"
+    ]
+, Header
+    2
+    ( "a-figure-with-attributes-on-the-figure-the-image-and-the-caption"
+    , []
+    , []
+    )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "attributes"
+    , Space
+    , Str "on"
+    , Space
+    , Str "the"
+    , Space
+    , Str "figure,"
+    , Space
+    , Str "the"
+    , Space
+    , Str "image"
+    , Space
+    , Str "and"
+    , Space
+    , Str "the"
+    , Space
+    , Str "caption"
+    ]
+, Figure
+    ( "fig-wide" , [ "wide" ] , [ ( "data-kind" , "photo" ) ] )
+    (Caption
+       Nothing
+       [ Para
+           [ Str "A" , Space , Str "wide" , Space , Str "figure." ]
+       ])
+    [ Plain
+        [ Image
+            ( "img-wide"
+            , [ "rounded" ]
+            , [ ( "width" , "300" ) , ( "loading" , "lazy" ) ]
+            )
+            []
+            ( "wide.jpg" , "A title" )
+        ]
+    ]
+, Header
+    2
+    ( "a-figure-with-a-class-and-a-key-value" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "a"
+    , Space
+    , Str "class"
+    , Space
+    , Str "and"
+    , Space
+    , Str "a"
+    , Space
+    , Str "key-value"
+    ]
+, Figure
+    ( "fig-classed"
+    , [ "wide" ]
+    , [ ( "data-kind" , "photo" ) ]
+    )
+    (Caption
+       Nothing
+       [ Para
+           [ Str "A"
+           , Space
+           , Str "figure"
+           , Space
+           , Str "with"
+           , Space
+           , Str "a"
+           , Space
+           , Str "class."
+           ]
+       ])
+    [ Plain
+        [ Image
+            ( "" , [] , [ ( "width" , "300" ) ] )
+            []
+            ( "classed.jpg" , "" )
+        ]
+    ]
+, Header
+    2
+    ( "a-figure-whose-image-has-its-own-identifier" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "whose"
+    , Space
+    , Str "image"
+    , Space
+    , Str "has"
+    , Space
+    , Str "its"
+    , Space
+    , Str "own"
+    , Space
+    , Str "identifier"
+    ]
+, Figure
+    ( "fig-own-id" , [] , [] )
+    (Caption
+       Nothing
+       [ Para
+           [ Str "An"
+           , Space
+           , Str "image"
+           , Space
+           , Str "with"
+           , Space
+           , Str "its"
+           , Space
+           , Str "own"
+           , Space
+           , Str "identifier."
+           ]
+       ])
+    [ Plain
+        [ Image
+            ( "img-own-id" , [] , [] )
+            [ Str "An" , Space , Str "alt" ]
+            ( "own-id.jpg" , "" )
+        ]
+    ]
+, Header
+    2
+    ( "a-figure-whose-image-has-a-width" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "whose"
+    , Space
+    , Str "image"
+    , Space
+    , Str "has"
+    , Space
+    , Str "a"
+    , Space
+    , Str "width"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Plain
+           [ Str "A" , Space , Str "sized" , Space , Str "figure." ]
+       ])
+    [ Plain
+        [ Image
+            ( "" , [] , [ ( "width" , "50%" ) ] )
+            []
+            ( "sized.png" , "" )
+        ]
+    ]
+, Header
+    2
+    ( "an-image-alone-on-its-line-with-an-alt-and-a-width"
+    , []
+    , []
+    )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "alone"
+    , Space
+    , Str "on"
+    , Space
+    , Str "its"
+    , Space
+    , Str "line,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "alt"
+    , Space
+    , Str "and"
+    , Space
+    , Str "a"
+    , Space
+    , Str "width"
+    ]
+, Para
+    [ Image
+        ( "" , [] , [ ( "alt" , "A logo" ) , ( "width" , "40" ) ] )
+        []
+        ( "logo.png" , "" )
+    ]
+, Header
+    2
+    ( "an-image-alone-on-its-line-with-an-identifier-a-class-and-a-title"
+    , []
+    , []
+    )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "alone"
+    , Space
+    , Str "on"
+    , Space
+    , Str "its"
+    , Space
+    , Str "line,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "identifier,"
+    , Space
+    , Str "a"
+    , Space
+    , Str "class"
+    , Space
+    , Str "and"
+    , Space
+    , Str "a"
+    , Space
+    , Str "title"
+    ]
+, Para
+    [ Image
+        ( "img-titled"
+        , [ "rounded" ]
+        , [ ( "alt" , "A titled image" ) ]
+        )
+        []
+        ( "titled.jpg" , "A title" )
+    ]
+, Header
+    2
+    ( "an-image-inside-a-paragraph-with-a-width" , [] , [] )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "inside"
+    , Space
+    , Str "a"
+    , Space
+    , Str "paragraph,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "a"
+    , Space
+    , Str "width"
+    ]
+, Para
+    [ Str "Text"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Image
+        ( "" , [] , [ ( "width" , "16" ) ] )
+        [ Str "icon" ]
+        ( "icon.png" , "" )
+    , Space
+    , Str "inside"
+    , Space
+    , Str "it."
+    ]
+]

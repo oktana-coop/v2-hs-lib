@@ -26,9 +26,14 @@ tests = do
         goldenCase "code-blocks",
         goldenCase "headings-and-paragraphs",
         goldenCase "horizontal-rule",
-        -- Raw blocks for now: the one-image figure is to be read as a figure.
-        goldenCase "html-figures",
-        goldenCase "images-and-figures",
+        testGroup
+          "images-and-figures"
+          [ goldenCase $ "images-and-figures" </> "basic",
+            goldenCase $ "images-and-figures" </> "basic-html",
+            goldenCase $ "images-and-figures" </> "attributes-html",
+            -- Only a figure of one image, with no caption or a caption of one paragraph, is read as a figure.
+            goldenCase $ "images-and-figures" </> "complex-figures"
+          ],
         goldenCase "inline-breaks",
         goldenCase "marks",
         goldenCase "lists",

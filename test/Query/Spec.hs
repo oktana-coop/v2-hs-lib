@@ -33,6 +33,13 @@ spec =
     it "extracts the image URL from a figure" $
       extractAssetUrlsForCase "figure" `shouldReturn` [T.pack "assets/figure1.png"]
 
+    it "extracts the image URL from an HTML figure" $
+      extractAssetUrlsForCase "html-figure" `shouldReturn` [T.pack "assets/figure1.png"]
+
+    it "extracts the URLs of HTML images, alone on a line and inside a paragraph" $
+      extractAssetUrlsForCase "html-images"
+        `shouldReturn` map T.pack ["assets/x.png", "images/y.png"]
+
     it "returns relative paths as authored" $
       extractAssetUrlsForCase "relative-paths"
         `shouldReturn` map

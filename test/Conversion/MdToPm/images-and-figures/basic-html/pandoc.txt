@@ -1,0 +1,385 @@
+[ Header
+    1
+    ( "images-and-figures-written-in-html" , [] , [] )
+    [ Str "Images"
+    , Space
+    , Str "and"
+    , Space
+    , Str "figures"
+    , Space
+    , Str "written"
+    , Space
+    , Str "in"
+    , Space
+    , Str "HTML"
+    ]
+, Header
+    2
+    ( "a-figure-with-a-caption-and-an-alt" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "a"
+    , Space
+    , Str "caption"
+    , Space
+    , Str "and"
+    , Space
+    , Str "an"
+    , Space
+    , Str "alt"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing [ Plain [ Str "A" , Space , Str "caption." ] ])
+    [ Plain
+        [ Image ( "" , [] , [] ) [ Str "alt" ] ( "x.jpg" , "" ) ]
+    ]
+, Header
+    2
+    ( "a-figure-with-an-alt-equal-to-the-caption" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "alt"
+    , Space
+    , Str "equal"
+    , Space
+    , Str "to"
+    , Space
+    , Str "the"
+    , Space
+    , Str "caption"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing [ Plain [ Str "Same" , Space , Str "text" ] ])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "Same" , Space , Str "text" ]
+            ( "same.jpg" , "" )
+        ]
+    ]
+, Header
+    2
+    ( "a-figure-with-an-alt-and-no-caption" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "alt"
+    , Space
+    , Str "and"
+    , Space
+    , Str "no"
+    , Space
+    , Str "caption"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption Nothing [])
+    [ Plain
+        [ Image
+            ( "" , [] , [] )
+            [ Str "A" , Space , Str "logo" ]
+            ( "logo.png" , "" )
+        ]
+    ]
+, Header
+    2
+    ( "a-figure-with-neither-a-caption-nor-an-alt" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "neither"
+    , Space
+    , Str "a"
+    , Space
+    , Str "caption"
+    , Space
+    , Str "nor"
+    , Space
+    , Str "an"
+    , Space
+    , Str "alt"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption Nothing [])
+    [ Plain [ Image ( "" , [] , [] ) [] ( "plain.png" , "" ) ] ]
+, Header
+    2
+    ( "a-figure-with-a-formatted-caption-in-a-paragraph"
+    , []
+    , []
+    )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "a"
+    , Space
+    , Str "formatted"
+    , Space
+    , Str "caption"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "paragraph"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Para
+           [ Str "A"
+           , Space
+           , Emph [ Str "formatted" ]
+           , Space
+           , Str "caption"
+           , Space
+           , Str "with"
+           , Space
+           , Str "a"
+           , Space
+           , Link
+               ( "" , [] , [] )
+               [ Str "link" ]
+               ( "https://example.com" , "" )
+           , Space
+           , Str "&"
+           , Space
+           , Str "an"
+           , Space
+           , Str "entity."
+           ]
+       ])
+    [ Plain
+        [ Image ( "" , [] , [] ) [] ( "formatted.png" , "" ) ]
+    ]
+, Header
+    2
+    ( "a-figure-with-its-caption-above-the-image" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "its"
+    , Space
+    , Str "caption"
+    , Space
+    , Str "above"
+    , Space
+    , Str "the"
+    , Space
+    , Str "image"
+    ]
+, Figure
+    ( "" , [] , [] )
+    (Caption
+       Nothing
+       [ Plain
+           [ Str "Above" , Space , Str "the" , Space , Str "image." ]
+       ])
+    [ Plain [ Image ( "" , [] , [] ) [] ( "above.png" , "" ) ] ]
+, Header
+    2
+    ( "a-figure-in-a-list-item" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "list"
+    , Space
+    , Str "item"
+    ]
+, BulletList
+    [ [ Para [ Str "An" , Space , Str "item" ]
+      , Figure
+          ( "" , [] , [] )
+          (Caption
+             Nothing
+             [ Plain
+                 [ Str "In"
+                 , Space
+                 , Str "a"
+                 , Space
+                 , Str "list"
+                 , Space
+                 , Str "item."
+                 ]
+             ])
+          [ Plain [ Image ( "" , [] , [] ) [] ( "item.png" , "" ) ] ]
+      ]
+    ]
+, Header
+    2
+    ( "an-image-alone-on-its-line" , [] , [] )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "alone"
+    , Space
+    , Str "on"
+    , Space
+    , Str "its"
+    , Space
+    , Str "line"
+    ]
+, Para
+    [ Image
+        ( "" , [] , [ ( "alt" , "An image alone" ) ] )
+        []
+        ( "alone.png" , "" )
+    ]
+, Header
+    2
+    ( "an-image-alone-on-its-line-without-an-alt" , [] , [] )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "alone"
+    , Space
+    , Str "on"
+    , Space
+    , Str "its"
+    , Space
+    , Str "line,"
+    , Space
+    , Str "without"
+    , Space
+    , Str "an"
+    , Space
+    , Str "alt"
+    ]
+, Para
+    [ Image ( "" , [] , [] ) [] ( "alone-without-alt.png" , "" )
+    ]
+, Header
+    2
+    ( "images-inside-a-paragraph" , [] , [] )
+    [ Str "Images"
+    , Space
+    , Str "inside"
+    , Space
+    , Str "a"
+    , Space
+    , Str "paragraph"
+    ]
+, Para
+    [ Str "Text"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Image ( "" , [] , [] ) [ Str "icon" ] ( "icon.png" , "" )
+    , Space
+    , Str "inside"
+    , Space
+    , Str "it,"
+    , Space
+    , Str "and"
+    , Space
+    , Image ( "" , [] , [] ) [] ( "second.png" , "" )
+    , Space
+    , Str "another."
+    ]
+, Header
+    2
+    ( "images-in-list-items" , [] , [] )
+    [ Str "Images"
+    , Space
+    , Str "in"
+    , Space
+    , Str "list"
+    , Space
+    , Str "items"
+    ]
+, BulletList
+    [ [ Plain
+          [ Image
+              ( "" , [] , [ ( "alt" , "Alone in an item" ) ] )
+              []
+              ( "tight.png" , "" )
+          ]
+      ]
+    , [ Plain
+          [ Str "Text"
+          , Space
+          , Str "and"
+          , Space
+          , Str "an"
+          , Space
+          , Image
+              ( "" , [] , [] )
+              [ Str "inline" , Space , Str "image" ]
+              ( "inline.png" , "" )
+          ]
+      ]
+    ]
+, OrderedList
+    ( 1 , Decimal , Period )
+    [ [ Para [ Str "An" , Space , Str "item" ]
+      , Para
+          [ Image
+              ( "" , [] , [ ( "alt" , "Alone in its paragraph" ) ] )
+              []
+              ( "loose.png" , "" )
+          ]
+      ]
+    ]
+, Header
+    2
+    ( "an-image-in-a-block-quote" , [] , [] )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "in"
+    , Space
+    , Str "a"
+    , Space
+    , Str "block"
+    , Space
+    , Str "quote"
+    ]
+, BlockQuote
+    [ Para
+        [ Image
+            ( "" , [] , [ ( "alt" , "Quoted" ) ] )
+            []
+            ( "quoted.png" , "" )
+        ]
+    ]
+]

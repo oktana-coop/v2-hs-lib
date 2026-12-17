@@ -1,4 +1,4 @@
-module Conversion.Normalization.Golden (NormalizationCase (..), inputPath, metaNormalizationCases, normalizedPath, tests) where
+module Conversion.Normalization.Golden (NormalizationCase (..), htmlImageNormalizationCases, inputPath, metaNormalizationCases, normalizedPath, tests) where
 
 import Conversion.Utils (readFileAndConvert)
 import Format (Format (..))
@@ -23,6 +23,13 @@ metaNormalizationCases =
     NormalizationCase Markdown $ "meta" </> "empty-values"
   ]
 
+-- HTML figures and images, which the Markdown writer writes in its own syntax.
+htmlImageNormalizationCases :: [NormalizationCase]
+htmlImageNormalizationCases =
+  [ NormalizationCase Markdown $ "images-and-figures" </> "basic-html",
+    NormalizationCase Markdown $ "images-and-figures" </> "attributes-html"
+  ]
+
 inputPath :: NormalizationCase -> FilePath
 inputPath normalizationCase = caseFolder normalizationCase </> inputFileName
   where
@@ -42,7 +49,9 @@ tests = do
   return $
     testGroup
       "Normalization (Golden)"
-      [testGroup "meta" (map goldenCase metaNormalizationCases)]
+      [ testGroup "meta" (map goldenCase metaNormalizationCases),
+        testGroup "images-and-figures" (map goldenCase htmlImageNormalizationCases)
+      ]
 
 goldenCase :: NormalizationCase -> TestTree
 goldenCase normalizationCase =

@@ -1,6 +1,7 @@
 -- Pandoc tree shapes reconciled with the ProseMirror model, one module per shape.
 module ProseMirror.PandocTreeShape
-  ( module ProseMirror.PandocTreeShape.ImageAlt,
+  ( module ProseMirror.PandocTreeShape.Figure,
+    module ProseMirror.PandocTreeShape.ImageAlt,
     module ProseMirror.PandocTreeShape.ImplicitFigure,
     module ProseMirror.PandocTreeShape.OrderedListAttrs,
     module ProseMirror.PandocTreeShape.ListSpacing,
@@ -12,6 +13,7 @@ module ProseMirror.PandocTreeShape
 where
 
 import Markdown.HtmlComments (dropEmptyHtmlComments, dropInlineHtmlComments)
+import ProseMirror.PandocTreeShape.Figure
 import ProseMirror.PandocTreeShape.ImageAlt
 import ProseMirror.PandocTreeShape.ImplicitFigure
 import ProseMirror.PandocTreeShape.OrderedListAttrs
@@ -24,8 +26,6 @@ import Text.Pandoc.Definition (Block, Pandoc (..))
 -- What a Pandoc document goes through before it is mapped to ProseMirror nodes, by the conversion and by
 -- the diff alike: unsupported blocks rendered as raw Markdown, implicit figures reconciled with ProseMirror's
 -- figure model, empty and inline HTML comments dropped.
---
--- TODO: Read simple HTML figures and lone `<img>`s in Markdown as Pandoc figures, so the editor shows them as figures.
 reconcileWithProseMirrorModel :: (PandocMonad m) => WriterOptions -> Pandoc -> m Pandoc
 reconcileWithProseMirrorModel opts =
   fmap (dropInlineHtmlComments . dropEmptyHtmlComments . dropAltEqualToCaption . wrapLoneImageInFigure)

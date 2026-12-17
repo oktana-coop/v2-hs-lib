@@ -1,0 +1,358 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "Attributes of images and figures written in HTML",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with attributes on the figure, the image and the caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "attributes": [
+          [
+            "data-kind",
+            "photo"
+          ]
+        ],
+        "classes": [
+          "wide"
+        ],
+        "id": "fig-wide"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "attributes": [
+                  [
+                    "width",
+                    "300"
+                  ],
+                  [
+                    "loading",
+                    "lazy"
+                  ]
+                ],
+                "classes": [
+                  "rounded"
+                ],
+                "id": "img-wide",
+                "src": "wide.jpg",
+                "title": "A title"
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A wide figure.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure with a class and a key-value",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "attributes": [
+          [
+            "data-kind",
+            "photo"
+          ]
+        ],
+        "classes": [
+          "wide"
+        ],
+        "id": "fig-classed"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "attributes": [
+                  [
+                    "width",
+                    "300"
+                  ]
+                ],
+                "src": "classed.jpg",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A figure with a class.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure whose image has its own identifier",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "id": "fig-own-id"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "An alt",
+                "id": "img-own-id",
+                "src": "own-id.jpg",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "An image with its own identifier.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure whose image has a width",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "attributes": [
+                  [
+                    "width",
+                    "50%"
+                  ]
+                ],
+                "src": "sized.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        },
+        {
+          "content": [
+            {
+              "content": [
+                {
+                  "text": "A sized figure.",
+                  "type": "text"
+                }
+              ],
+              "type": "paragraph"
+            }
+          ],
+          "type": "caption"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image alone on its line, with an alt and a width",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "A logo",
+                "attributes": [
+                  [
+                    "width",
+                    "40"
+                  ]
+                ],
+                "src": "logo.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image alone on its line, with an identifier, a class and a title",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "id": "img-titled"
+      },
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": "A titled image",
+                "classes": [
+                  "rounded"
+                ],
+                "src": "titled.jpg",
+                "title": "A title"
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image inside a paragraph, with a width",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Text with an ",
+          "type": "text"
+        },
+        {
+          "attrs": {
+            "alt": "icon",
+            "attributes": [
+              [
+                "width",
+                "16"
+              ]
+            ],
+            "src": "icon.png",
+            "title": null
+          },
+          "type": "image"
+        },
+        {
+          "text": " inside it.",
+          "type": "text"
+        }
+      ],
+      "type": "paragraph"
+    }
+  ],
+  "type": "doc"
+}

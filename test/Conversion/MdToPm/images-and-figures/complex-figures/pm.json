@@ -1,0 +1,257 @@
+{
+  "content": [
+    {
+      "attrs": {
+        "level": 1
+      },
+      "content": [
+        {
+          "text": "Complex figures",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Two images sharing a caption",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <img src=\"a.jpg\" alt=\"a\" /> <img src=\"b.jpg\" alt=\"b\" />\n  <figcaption>Shared caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A caption of two paragraphs",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <img src=\"x.jpg\" />\n  <figcaption><p>One.</p><p>Two.</p></figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Two captions",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <figcaption>Above.</figcaption>\n  <img src=\"x.jpg\" />\n  <figcaption>Below.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image in a paragraph",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <p><img src=\"x.jpg\" /></p>\n  <figcaption>A caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A linked image",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <a href=\"https://example.com\"><img src=\"x.jpg\" /></a>\n  <figcaption>A caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Text next to the image",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <img src=\"x.jpg\" /> Some text.\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A picture",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <picture>\n    <source srcset=\"x.webp\" type=\"image/webp\" />\n    <img src=\"x.jpg\" />\n  </picture>\n  <figcaption>A caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A video",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <video src=\"clip.mp4\" controls></video>\n  <figcaption>A caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A comment",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <!-- A note -->\n  <img src=\"x.jpg\" />\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "No image",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <blockquote>A quote.</blockquote>\n  <figcaption>A caption.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    }
+  ],
+  "type": "doc"
+}
