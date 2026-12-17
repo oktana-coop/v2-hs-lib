@@ -189,6 +189,46 @@
     ]
 , Header
     2
+    ( "a-figure-with-an-align-attribute" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "align"
+    , Space
+    , Str "attribute"
+    ]
+, RawBlock
+    (Format "html")
+    "<figure align=\"center\">\n  <img src=\"centered.png\" />\n  <figcaption>A centered figure.</figcaption>\n</figure>"
+, Header
+    2
+    ( "a-figure-whose-image-has-an-hspace-attribute" , [] , [] )
+    [ Str "A"
+    , Space
+    , Str "figure"
+    , Space
+    , Str "whose"
+    , Space
+    , Str "image"
+    , Space
+    , Str "has"
+    , Space
+    , Str "an"
+    , Space
+    , Str "hspace"
+    , Space
+    , Str "attribute"
+    ]
+, RawBlock
+    (Format "html")
+    "<figure>\n  <img src=\"spaced.png\" hspace=\"10\" />\n  <figcaption>A figure with a spaced image.</figcaption>\n</figure>"
+, Header
+    2
     ( "an-image-alone-on-its-line-with-an-alt-and-a-width"
     , []
     , []
@@ -296,6 +336,78 @@
         ( "" , [] , [ ( "width" , "16" ) ] )
         [ Str "icon" ]
         ( "icon.png" , "" )
+    , Space
+    , Str "inside"
+    , Space
+    , Str "it."
+    ]
+, Header
+    2
+    ( "an-image-alone-on-its-line-with-an-align-attribute"
+    , []
+    , []
+    )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "alone"
+    , Space
+    , Str "on"
+    , Space
+    , Str "its"
+    , Space
+    , Str "line,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "align"
+    , Space
+    , Str "attribute"
+    ]
+, Para
+    [ Image
+        ( "" , [] , [ ( "align" , "right" ) ] )
+        []
+        ( "aligned.png" , "" )
+    ]
+, Header
+    2
+    ( "an-image-inside-a-paragraph-with-an-align-attribute"
+    , []
+    , []
+    )
+    [ Str "An"
+    , Space
+    , Str "image"
+    , Space
+    , Str "inside"
+    , Space
+    , Str "a"
+    , Space
+    , Str "paragraph,"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Str "align"
+    , Space
+    , Str "attribute"
+    ]
+, Para
+    [ Str "Text"
+    , Space
+    , Str "with"
+    , Space
+    , Str "an"
+    , Space
+    , Image
+        ( "" , [] , [ ( "align" , "right" ) ] )
+        [ Str "icon" ]
+        ( "aligned-icon.png" , "" )
     , Space
     , Str "inside"
     , Space

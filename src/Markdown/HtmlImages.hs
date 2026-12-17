@@ -5,12 +5,14 @@
 module Markdown.HtmlImages (readHtmlFiguresAndImages) where
 
 import Data.Maybe (fromMaybe)
+import qualified Data.Set as Set
 import qualified Data.Text as T
 import Text.Pandoc (PandocError, ReaderOptions (readerExtensions), readHtml, runPure)
 import Text.Pandoc.Definition (Block (..), Format (..), Inline (Image, RawInline), Pandoc (..))
 import Text.Pandoc.Extensions (Extension (Ext_raw_html), enableExtension)
 import Text.Pandoc.Shared (stringify)
-import Text.Pandoc.Walk (walk)
+import Text.Pandoc.Walk (query, walk)
+import Text.Pandoc.XML (html4Attributes, html5Attributes, rdfaAttributes)
 
 readHtmlFiguresAndImages :: (Block -> Bool) -> ReaderOptions -> Pandoc -> Pandoc
 readHtmlFiguresAndImages mustStayRawHtml opts = readHtmlImages opts . readHtmlFigures mustStayRawHtml opts
@@ -20,10 +22,25 @@ readHtmlFigures mustStayRawHtml opts (Pandoc meta blocks) = Pandoc meta (walk re
   where
     readHtmlFigure :: Block -> Block
     readHtmlFigure block@(RawBlock (Format "html") html) = case readWithPandocHtmlReader opts html of
-      [figure@Figure {}] | not (mustStayRawHtml figure) -> figure
+      [figure@Figure {}] | not (mustStayRawHtml figure || hasHtml4OnlyAttribute figure) -> figure
       -- Any other HTML stays as it was written.
       _ -> block
     readHtmlFigure block = block
+
+    hasHtml4OnlyAttribute :: Block -> Bool
+    hasHtml4OnlyAttribute figure = any isHtml4Only (query figureAttributeNames figure <> query imageAttributeNames figure)
+
+    figureAttributeNames :: Block -> [T.Text]
+    figureAttributeNames (Figure (_, _, keyValues) _ _) = map fst keyValues
+    figureAttributeNames _ = []
+
+    imageAttributeNames :: Inline -> [T.Text]
+    imageAttributeNames (Image (_, _, keyValues) _ _) = map fst keyValues
+    imageAttributeNames _ = []
+
+    -- Pandoc's HTML writer writes these names with a `data-` prefix: `align` becomes `data-align`.
+    isHtml4Only :: T.Text -> Bool
+    isHtml4Only name = Set.member name html4Attributes && Set.notMember name (html5Attributes <> rdfaAttributes)
 
 readHtmlImages :: ReaderOptions -> Pandoc -> Pandoc
 readHtmlImages opts (Pandoc meta blocks) = Pandoc meta ((walk readHtmlImage . walk readLoneHtmlImageAsCaptionless) blocks)

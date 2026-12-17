@@ -248,6 +248,54 @@
       },
       "content": [
         {
+          "text": "A figure with an align attribute",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure align=\"center\">\n  <img src=\"centered.png\" />\n  <figcaption>A centered figure.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "A figure whose image has an hspace attribute",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "attrs": {
+        "format": "html"
+      },
+      "content": [
+        {
+          "text": "<figure>\n  <img src=\"spaced.png\" hspace=\"10\" />\n  <figcaption>A figure with a spaced image.</figcaption>\n</figure>",
+          "type": "text"
+        }
+      ],
+      "type": "raw_block"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
           "text": "An image alone on its line, with an alt and a width",
           "type": "text"
         }
@@ -342,6 +390,81 @@
               ]
             ],
             "src": "icon.png",
+            "title": null
+          },
+          "type": "image"
+        },
+        {
+          "text": " inside it.",
+          "type": "text"
+        }
+      ],
+      "type": "paragraph"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image alone on its line, with an align attribute",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "content": [
+            {
+              "attrs": {
+                "alt": null,
+                "attributes": [
+                  [
+                    "align",
+                    "right"
+                  ]
+                ],
+                "src": "aligned.png",
+                "title": null
+              },
+              "type": "image"
+            }
+          ],
+          "type": "figure_content"
+        }
+      ],
+      "type": "figure"
+    },
+    {
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "An image inside a paragraph, with an align attribute",
+          "type": "text"
+        }
+      ],
+      "type": "heading"
+    },
+    {
+      "content": [
+        {
+          "text": "Text with an ",
+          "type": "text"
+        },
+        {
+          "attrs": {
+            "alt": "icon",
+            "attributes": [
+              [
+                "align",
+                "right"
+              ]
+            ],
+            "src": "aligned-icon.png",
             "title": null
           },
           "type": "image"

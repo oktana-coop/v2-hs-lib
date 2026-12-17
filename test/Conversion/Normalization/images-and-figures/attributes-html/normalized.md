@@ -25,6 +25,20 @@
 
 ![A sized figure.](sized.png){width="50%"}
 
+## A figure with an align attribute
+
+<figure align="center">
+  <img src="centered.png" />
+  <figcaption>A centered figure.</figcaption>
+</figure>
+
+## A figure whose image has an hspace attribute
+
+<figure>
+  <img src="spaced.png" hspace="10" />
+  <figcaption>A figure with a spaced image.</figcaption>
+</figure>
+
 ## An image alone on its line, with an alt and a width
 
 ![](logo.png){alt="A logo" width="40"}
@@ -36,3 +50,11 @@
 ## An image inside a paragraph, with a width
 
 Text with an ![icon](icon.png){width="16"} inside it.
+
+## An image alone on its line, with an align attribute
+
+![](aligned.png){align="right"}
+
+## An image inside a paragraph, with an align attribute
+
+Text with an ![icon](aligned-icon.png){align="right"} inside it.

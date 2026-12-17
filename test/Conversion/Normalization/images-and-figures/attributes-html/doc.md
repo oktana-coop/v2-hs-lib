@@ -28,6 +28,20 @@
   <figcaption>A sized figure.</figcaption>
 </figure>
 
+## A figure with an align attribute
+
+<figure align="center">
+  <img src="centered.png" />
+  <figcaption>A centered figure.</figcaption>
+</figure>
+
+## A figure whose image has an hspace attribute
+
+<figure>
+  <img src="spaced.png" hspace="10" />
+  <figcaption>A figure with a spaced image.</figcaption>
+</figure>
+
 ## An image alone on its line, with an alt and a width
 
 <img src="logo.png" alt="A logo" width="40" />
@@ -39,3 +53,11 @@
 ## An image inside a paragraph, with a width
 
 Text with an <img src="icon.png" alt="icon" width="16" /> inside it.
+
+## An image alone on its line, with an align attribute
+
+<img src="aligned.png" align="right" />
+
+## An image inside a paragraph, with an align attribute
+
+Text with an <img src="aligned-icon.png" alt="icon" align="right" /> inside it.
